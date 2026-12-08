@@ -3,7 +3,7 @@
   "displayName": "RepoLens",
   "publisher": "sharan",
   "description": "Inspect Python repository answers, source citations, and retrieval in VS Code.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "engines": {
     "vscode": "^1.125.0"
   },

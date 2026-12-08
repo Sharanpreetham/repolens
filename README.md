@@ -8,10 +8,10 @@ The extension includes a sample repository and runs in **source evidence mode** 
 
 [Open the interactive walkthrough](docs/walkthrough.html) for a replay of the sample with captured engine output, including a saved edit and an unsupported question. If viewing on GitHub, download the HTML file and open it locally.
 
-1. Install Python **3.12 or later** and VS Code **1.125 or later**. Use the VS Code **Extensions: Install from VSIX…** command to install `repolens-0.1.0.vsix`. If your Python command is `python3`, set **RepoLens: Python Executable** in User Settings.
-2. Run **RepoLens: Open Sample Repository** from the Command Palette and trust the copy when VS Code asks. Open **RepoLens** in the Activity Bar.
+1. Install Python **3.12 or later** and VS Code **1.125 or later**. Use the VS Code **Extensions: Install from VSIX…** command to install `repolens-0.1.1.vsix`. If your Python command is `python3`, set **RepoLens: Python Executable** in User Settings.
+2. Run **RepoLens: Open Sample Repository** from the Command Palette and trust the copy when VS Code asks. Open **RepoLens** in the Activity Bar. Run the sample command again for a fresh copy you can edit.
 3. Ask **How does checkout calculate shipping, and when is the base fee waived?** Open a result in `rates.py`, then expand **Why this source?** to inspect the ranks.
-4. Change `50.00` to `60.00` in `rates.py` and save. Watch the snapshot change, then ask again and inspect the new source.
+4. Change `50.00` to `60.00` in `rates.py` and save. Watch the snapshot change and the previous results get flagged. Ask **What subtotal qualifies for free delivery?** and open the citation for the new threshold.
 5. Ask **Where is warehouse refrigeration configured?** to see how RepoLens handles a question unsupported by this repository.
 
 You can also try the same engine from the command line without VS Code:

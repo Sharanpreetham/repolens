@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Flag displayed results from an earlier index snapshot after a saved edit.
+- Open a fresh, editable sample each time the demo command runs.
+
 ## 0.1.0
 
 - Select a trusted Python workspace and search saved source with a shared CLI and editor engine.

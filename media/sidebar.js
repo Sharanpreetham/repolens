@@ -2,6 +2,8 @@ const vscode = acquireVsCodeApi();
 const $ = (id) => document.getElementById(id);
 let busy = false;
 let ready = false;
+let indexSnapshot;
+let resultSnapshot;
 let question = vscode.getState()?.question ?? "";
 $("query").value = question;
 
@@ -23,7 +25,12 @@ function controls() {
   $("refresh").disabled = busy;
   $("cancel").hidden = !busy;
 }
+function showFreshness() {
+  $("stale-results").hidden = !resultSnapshot || resultSnapshot === indexSnapshot;
+}
 function clearResults() {
+  resultSnapshot = undefined;
+  showFreshness();
   for (const section of ["sources", "result", "error"]) $(section).hidden = true;
   $("claims").replaceChildren();
   $("matches").replaceChildren();
@@ -114,6 +121,7 @@ window.addEventListener("message", ({ data }) => {
     case "workspace": {
       ready = false;
       busy = false;
+      indexSnapshot = undefined;
       clearResults();
       setPhase("");
       const enabled = Boolean(data.selected && data.trusted);
@@ -142,6 +150,8 @@ window.addEventListener("message", ({ data }) => {
       break;
     case "index": {
       ready = true;
+      indexSnapshot = data.snapshot;
+      showFreshness();
       $("state").textContent = data.dirty ? "Saved changes pending" : data.files ? "Index up to date" : "No Python files found";
       const counts = data.files + " files · " + data.chunks + " chunks";
       const updates = data.added + " added · " + data.changed + " changed · " + data.removed + " removed";
@@ -164,6 +174,7 @@ window.addEventListener("message", ({ data }) => {
       setPhase(data.label);
       break;
     case "sources":
+      resultSnapshot = indexSnapshot;
       renderSources(data.matches, data.retrievalMs);
       break;
     case "answer":

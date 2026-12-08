@@ -21,7 +21,7 @@ The current engine scans local Python source and supports up to 2,000 candidate 
 | --- | --- |
 | 0:00–0:25 | Open Parcel Service and describe trying to understand an unfamiliar checkout flow. |
 | 0:25–1:25 | Ask how checkout calculates shipping, open the cited range, and show why the ranker retrieved it. |
-| 1:25–2:10 | Change the free delivery threshold from 50 to 60, save, and verify the new snapshot and cited file. |
+| 1:25–2:10 | Change the free delivery threshold from 50 to 60, save, and verify that the previous results are flagged. Ask what subtotal qualifies and open the updated citation. |
 | 2:10–2:35 | Ask about warehouse refrigeration. Show the insufficient evidence state. |
 | 2:35–3:00 | Show the held-out benchmark. Explain why character hybrid retrieval tied BM25 on recall and why you would keep BM25 as a baseline. |
 

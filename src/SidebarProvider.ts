@@ -256,6 +256,7 @@ function HTML(csp: string, css: string, script: string, nonce: string): string {
     "<textarea id='query' rows='3' maxlength='2000' required placeholder='Where is the delivery fee calculated?'></textarea>",
     "<div class='actions'><button id='ask' type='submit'>Ask RepoLens</button><button id='cancel' type='button' class='secondary' hidden>Cancel</button></div></form></div>",
     "<p id='phase' role='status' aria-live='polite' hidden></p><p id='error' role='alert' hidden></p>",
+    "<p id='stale-results' role='status' hidden>These results are from an earlier snapshot. Ask again to see the saved changes.</p>",
     "<section id='result' hidden><h2 id='answer-title'>Evidence</h2><p id='answer-note' hidden></p><div id='claims'></div></section>",
     "<section id='sources' hidden><div class='status-line'><h2>Sources</h2><small id='timing'></small></div><div id='matches'></div></section>",
     "<script nonce='" + nonce + "' src='" + script + "'></script></body></html>",

@@ -1,6 +1,5 @@
 import * as vscode from "vscode";
-import { constants } from "node:fs";
-import { copyFile, mkdir, readdir } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readdir } from "node:fs/promises";
 import * as path from "node:path";
 import { SidebarProvider } from "./SidebarProvider";
 
@@ -20,17 +19,13 @@ export function activate(context: vscode.ExtensionContext): void {
       try {
         const source = vscode.Uri.joinPath(context.extensionUri, "demo", "parcel_service").fsPath;
         const parent = path.join(context.globalStorageUri.fsPath, "samples");
-        const target = path.join(parent, "parcel-service");
-        await mkdir(target, { recursive: true });
+        await mkdir(parent, { recursive: true });
+        const run = await mkdtemp(path.join(parent, "demo-"));
+        const target = path.join(run, "Parcel Service");
+        await mkdir(target);
         for (const file of await readdir(source, { withFileTypes: true })) {
           if (file.isFile() && (file.name.endsWith(".py") || file.name === "README.md")) {
-            try {
-              await copyFile(path.join(source, file.name), path.join(target, file.name), constants.COPYFILE_EXCL);
-            } catch (error) {
-              if ((error as NodeJS.ErrnoException).code !== "EEXIST") {
-                throw error;
-              }
-            }
+            await copyFile(path.join(source, file.name), path.join(target, file.name));
           }
         }
         await vscode.commands.executeCommand("vscode.openFolder", vscode.Uri.file(target), { forceNewWindow: true });

@@ -58,6 +58,13 @@ button:focus-visible, select:focus-visible, textarea:focus-visible, summary:focu
 #stats { white-space: pre-line; margin: 4px 0; }
 #engine, #stats, .symbol, .citation { font-size: 11px; }
 #phase, #error, #setup p, #answer-note { margin: 10px 0; }
+#stale-results {
+  margin-top: 12px;
+  padding: 6px 8px;
+  color: var(--vscode-foreground);
+  border-inline-start: 2px solid var(--vscode-editorWarning-foreground);
+  background: var(--vscode-editorWidget-background);
+}
 #error { color: var(--vscode-errorForeground); overflow-wrap: anywhere; }
 #result, #sources { margin-top: 18px; }
 .claim, .excerpt, #claims > p { margin: 6px 0 0; overflow-wrap: anywhere; }
