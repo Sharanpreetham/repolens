@@ -1,5 +1,7 @@
 # RepoLens
 
+![RepoLens: follow the answer to the source](docs/banner.svg)
+
 **Find the source behind an answer.** RepoLens helps developers understand unfamiliar Python repositories from the VS Code sidebar. Ask a question, inspect why each source matched, and open the exact lines in the editor. Save a change and the next query checks the updated code.
 
 The extension includes a sample repository and runs in **source evidence mode** with Python alone. Optional MiniLM embeddings add a semantic retrieval experiment. An installed local Ollama model can turn the retrieved evidence into short answers with source links.
@@ -8,7 +10,7 @@ The extension includes a sample repository and runs in **source evidence mode** 
 
 [Open the interactive walkthrough](docs/walkthrough.html) for a replay of the sample with captured engine output, including a saved edit and an unsupported question. If viewing on GitHub, download the HTML file and open it locally.
 
-1. Install Python **3.12 or later** and VS Code **1.125 or later**. Use the VS Code **Extensions: Install from VSIX…** command to install `repolens-0.1.1.vsix`. If your Python command is `python3`, set **RepoLens: Python Executable** in User Settings.
+1. Install Python **3.12 or later** and VS Code **1.125 or later**. Build a VSIX with the **Build and test** commands below, then use VS Code **Extensions: Install from VSIX…** to install `dist/repolens-0.1.1.vsix`. If your Python command is `python3`, set **RepoLens: Python Executable** in User Settings.
 2. Run **RepoLens: Open Sample Repository** from the Command Palette and trust the copy when VS Code asks. Open **RepoLens** in the Activity Bar. Run the sample command again for a fresh copy you can edit.
 3. Ask **How does checkout calculate shipping, and when is the base fee waived?** Open a result in `rates.py`, then expand **Why this source?** to inspect the ranks.
 4. Change `50.00` to `60.00` in `rates.py` and save. Watch the snapshot change and the previous results get flagged. Ask **What subtotal qualifies for free delivery?** and open the citation for the new threshold.

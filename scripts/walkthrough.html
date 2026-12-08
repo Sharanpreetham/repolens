@@ -14,7 +14,7 @@ h1 { margin:0; font-size:clamp(38px,7vw,68px); line-height:1.12; letter-spacing:
 h2 { margin:0 0 6px; font-size:18px; }
 p { margin:6px 0 10px; }
 .muted, small { color:#b4becd; }
-.label { color:#8cdec3; text-transform:uppercase; letter-spacing:.11em; font-size:11px; font-weight:700; }
+.label { color:#8cdec3; text-transform:uppercase; letter-spacing:.11em; font-size:14px; font-weight:700; }
 nav { margin:8px 0 18px; display:flex; flex-wrap:wrap; gap:8px; }
 button { font:inherit; color:inherit; background:#212734; border:1px solid #48546a; border-radius:6px; padding:7px 10px; cursor:pointer; }
 button:hover { background:#2b3443; }
@@ -23,10 +23,10 @@ button[aria-pressed=true] { color:#101c1c; background:#9de8d1; border-color:#9de
 .grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:12px; margin-top:12px; }
 .panel { border:1px solid #364257; border-radius:9px; background:#181e28; padding:16px; min-width:0; }
 .question { font-size:20px; font-weight:650; }
-pre { margin:12px 0 0; overflow:auto; font:13px/1.55 Consolas,monospace; background:#0f141d; padding:12px; }
+pre { margin:12px 0 0; overflow:auto; font:14px/1.55 Consolas,monospace; background:#0f141d; padding:12px; }
 .output { overflow-wrap:anywhere; }
 .source { display:block; margin:6px 0; text-align:left; overflow-wrap:anywhere; max-width:100%; }
-.citation { font-size:12px; padding:1px 5px; margin-left:5px; }
+.citation { font-size:14px; padding:1px 5px; margin-left:5px; }
 @media(max-width:700px){ .grid { grid-template-columns:1fr; } }
 </style>
 </head>
@@ -34,7 +34,7 @@ pre { margin:12px 0 0; overflow:auto; font:13px/1.55 Consolas,monospace; backgro
 <main>
 <header>
 <p class="label">Interactive walkthrough · Parcel Service</p>
-<h1>RepoLens</h1>
+<h1>Follow the source.</h1><p><a style="color:#9de8d1" href="https://github.com/Sharanpreetham/repolens">RepoLens · View source and evaluation</a></p>
 <p>Follow a checkout question to the source, then see what changes after an edit.</p>
 <p class="muted">This replay uses captured output from the RepoLens engine. It runs without VS Code or a model.</p>
 </header>
