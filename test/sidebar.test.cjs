@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const { copyFile, mkdir, mkdtemp, rm, readFile, writeFile } = require("node:fs/promises");
+const { copyFile, mkdir, mkdtemp, rm, readFile, realpath, writeFile } = require("node:fs/promises");
 const { readFileSync } = require("node:fs");
 const { createRequire } = require("node:module");
 const { tmpdir } = require("node:os");
@@ -119,7 +119,7 @@ test("sidebar queries the selected folder and opens only current source ranges",
   assert.equal(output.find((item) => item.type === "answer").status, "evidence");
 
   await provider.receive({ type: "open", id: match.id });
-  assert.equal(trace[0].path, path.join(sample, "rates.py"));
+  assert.equal(trace[0].path, await realpath(path.join(sample, "rates.py")));
   assert.equal(trace[0].value.start.line, match.start - 1);
 
   const file = path.join(sample, "rates.py");
