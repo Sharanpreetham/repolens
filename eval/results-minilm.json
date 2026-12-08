@@ -2,7 +2,7 @@
   "split": "holdout",
   "questions": 30,
   "vectorizer": "minilm:0d4cd982719b2c6446e9",
-  "labelsSha256": "06f9500e0eb449bba75f3726681b682ad644e82dc34db1e17d8fa4ca3959e1ca",
+  "labelsSha256": "ffc0e27b568092f092b50387a2663168be22f5ae66bf2d22bbff2a42ce0b14a0",
   "runtime": {
     "os": "Windows-11-10.0.26300-SP0",
     "python": "3.12.6",
@@ -11,30 +11,30 @@
   },
   "fixtures": {
     "parcel_service": {
-      "pythonHeapPeakBytes": 241245,
-      "revision": "93b2ffd2890d81260962d287c48544b0c79d98d734f3b217b9f02c153be46b44",
+      "pythonHeapPeakBytes": 241244,
+      "revision": "0e3f6a5937fdd52c8c1ed3203af69a04fa2034b4af9f8ac748c3060b76025f36",
       "files": 3,
       "chunks": 15,
-      "coldMs": 1228.78,
-      "warmMs": 191.3,
+      "coldMs": 1051.65,
+      "warmMs": 194.43,
       "warmReused": 15
     },
     "library": {
-      "pythonHeapPeakBytes": 245215,
-      "revision": "60d4b3a468873c9fdaf9bcf1bd17b4c081bccf24a4315c3e27cf1b0c60ae506e",
+      "pythonHeapPeakBytes": 245244,
+      "revision": "c559ec016b578460c220c93ed1a93d0de4ffc76178e04b88803265326524b850",
       "files": 3,
       "chunks": 16,
-      "coldMs": 1058.04,
-      "warmMs": 210.83,
+      "coldMs": 978.02,
+      "warmMs": 174.84,
       "warmReused": 16
     },
     "studio": {
-      "pythonHeapPeakBytes": 232968,
-      "revision": "2393f6aadd874dd9c4756f5dcabccdb92a8a3206e6eefaccf64cada48c606e40",
+      "pythonHeapPeakBytes": 232469,
+      "revision": "7b56651c8cc7651ac3b66cd91a8d4ac0f5b6cff19544726aed3d831a56ef6634",
       "files": 3,
       "chunks": 15,
-      "coldMs": 981.83,
-      "warmMs": 200.52,
+      "coldMs": 953.07,
+      "warmMs": 160.19,
       "warmReused": 15
     }
   },
@@ -45,8 +45,8 @@
       "citationValidity": 1.0,
       "unsupportedAbstention": "6/6",
       "answerableAbstention": "4/24",
-      "p50Ms": 0.445,
-      "p95Ms": 0.905
+      "p50Ms": 0.334,
+      "p95Ms": 0.684
     },
     "vector": {
       "recallAt5": 0.5903,
@@ -54,8 +54,8 @@
       "citationValidity": 1.0,
       "unsupportedAbstention": "6/6",
       "answerableAbstention": "9/24",
-      "p50Ms": 33.264,
-      "p95Ms": 50.002
+      "p50Ms": 26.971,
+      "p95Ms": 33.711
     },
     "hybrid": {
       "recallAt5": 0.9097,
@@ -63,8 +63,8 @@
       "citationValidity": 1.0,
       "unsupportedAbstention": "6/6",
       "answerableAbstention": "4/24",
-      "p50Ms": 32.135,
-      "p95Ms": 47.693
+      "p50Ms": 27.632,
+      "p95Ms": 33.64
     }
   },
   "queries": [
@@ -87,7 +87,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 1.1726
+      "searchMs": 0.6842
     },
     {
       "id": "parcel_service-12",
@@ -108,7 +108,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.7942
+      "searchMs": 0.5136
     },
     {
       "id": "parcel_service-13",
@@ -125,7 +125,7 @@
       "abstained": false,
       "validCitations": 2,
       "citations": 2,
-      "searchMs": 0.4217
+      "searchMs": 0.2894
     },
     {
       "id": "parcel_service-14",
@@ -145,7 +145,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.7305
+      "searchMs": 0.463
     },
     {
       "id": "parcel_service-15",
@@ -165,7 +165,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.7716
+      "searchMs": 0.5183
     },
     {
       "id": "parcel_service-16",
@@ -185,7 +185,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.3917
+      "searchMs": 0.2955
     },
     {
       "id": "parcel_service-17",
@@ -204,7 +204,7 @@
       "abstained": false,
       "validCitations": 4,
       "citations": 4,
-      "searchMs": 0.3107
+      "searchMs": 0.2396
     },
     {
       "id": "parcel_service-18",
@@ -224,7 +224,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.8361
+      "searchMs": 0.3802
     },
     {
       "id": "parcel_service-19",
@@ -238,7 +238,7 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 0.338
+      "searchMs": 0.2104
     },
     {
       "id": "parcel_service-20",
@@ -250,7 +250,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 0.0672
+      "searchMs": 0.0367
     },
     {
       "id": "parcel_service-11",
@@ -268,7 +268,7 @@
       "abstained": false,
       "validCitations": 2,
       "citations": 2,
-      "searchMs": 46.6263
+      "searchMs": 33.7112
     },
     {
       "id": "parcel_service-12",
@@ -283,7 +283,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 44.533
+      "searchMs": 39.1189
     },
     {
       "id": "parcel_service-13",
@@ -299,7 +299,7 @@
       "abstained": false,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 38.8532
+      "searchMs": 25.2748
     },
     {
       "id": "parcel_service-14",
@@ -313,7 +313,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 35.442
+      "searchMs": 23.8971
     },
     {
       "id": "parcel_service-15",
@@ -329,7 +329,7 @@
       "abstained": false,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 41.5724
+      "searchMs": 28.3417
     },
     {
       "id": "parcel_service-16",
@@ -345,7 +345,7 @@
       "abstained": false,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 33.2774
+      "searchMs": 25.9608
     },
     {
       "id": "parcel_service-17",
@@ -361,7 +361,7 @@
       "abstained": false,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 38.1195
+      "searchMs": 30.3027
     },
     {
       "id": "parcel_service-18",
@@ -380,7 +380,7 @@
       "abstained": false,
       "validCitations": 4,
       "citations": 4,
-      "searchMs": 40.7751
+      "searchMs": 27.0172
     },
     {
       "id": "parcel_service-19",
@@ -392,7 +392,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 49.4589
+      "searchMs": 26.0994
     },
     {
       "id": "parcel_service-20",
@@ -404,7 +404,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 50.0023
+      "searchMs": 22.0099
     },
     {
       "id": "parcel_service-11",
@@ -425,7 +425,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 48.5297
+      "searchMs": 28.9101
     },
     {
       "id": "parcel_service-12",
@@ -446,7 +446,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 35.1717
+      "searchMs": 26.7072
     },
     {
       "id": "parcel_service-13",
@@ -463,7 +463,7 @@
       "abstained": false,
       "validCitations": 2,
       "citations": 2,
-      "searchMs": 35.763
+      "searchMs": 23.0963
     },
     {
       "id": "parcel_service-14",
@@ -483,7 +483,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 44.9175
+      "searchMs": 24.2696
     },
     {
       "id": "parcel_service-15",
@@ -503,7 +503,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 47.6927
+      "searchMs": 31.0557
     },
     {
       "id": "parcel_service-16",
@@ -523,7 +523,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 38.8722
+      "searchMs": 29.6496
     },
     {
       "id": "parcel_service-17",
@@ -542,7 +542,7 @@
       "abstained": false,
       "validCitations": 4,
       "citations": 4,
-      "searchMs": 29.1956
+      "searchMs": 24.3195
     },
     {
       "id": "parcel_service-18",
@@ -562,7 +562,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 30.8014
+      "searchMs": 27.9172
     },
     {
       "id": "parcel_service-19",
@@ -576,7 +576,7 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 27.3422
+      "searchMs": 24.7039
     },
     {
       "id": "parcel_service-20",
@@ -588,7 +588,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 27.5398
+      "searchMs": 25.2238
     },
     {
       "id": "library-11",
@@ -607,7 +607,7 @@
       "abstained": false,
       "validCitations": 3,
       "citations": 3,
-      "searchMs": 0.4691
+      "searchMs": 0.5268
     },
     {
       "id": "library-12",
@@ -627,7 +627,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.747
+      "searchMs": 0.5182
     },
     {
       "id": "library-13",
@@ -647,7 +647,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.5803
+      "searchMs": 0.4167
     },
     {
       "id": "library-14",
@@ -668,7 +668,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.6811
+      "searchMs": 0.5074
     },
     {
       "id": "library-15",
@@ -684,7 +684,7 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 0.1923
+      "searchMs": 0.1243
     },
     {
       "id": "library-16",
@@ -706,7 +706,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.5248
+      "searchMs": 0.3989
     },
     {
       "id": "library-17",
@@ -726,7 +726,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.532
+      "searchMs": 0.2694
     },
     {
       "id": "library-18",
@@ -746,7 +746,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.5139
+      "searchMs": 0.3571
     },
     {
       "id": "library-19",
@@ -758,7 +758,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 0.068
+      "searchMs": 0.0398
     },
     {
       "id": "library-20",
@@ -773,7 +773,7 @@
       "abstained": true,
       "validCitations": 2,
       "citations": 2,
-      "searchMs": 0.2017
+      "searchMs": 0.1553
     },
     {
       "id": "library-11",
@@ -788,7 +788,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 44.4579
+      "searchMs": 32.8556
     },
     {
       "id": "library-12",
@@ -802,7 +802,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 40.364
+      "searchMs": 28.7243
     },
     {
       "id": "library-13",
@@ -818,7 +818,7 @@
       "abstained": false,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 36.5495
+      "searchMs": 26.1986
     },
     {
       "id": "library-14",
@@ -836,7 +836,7 @@
       "abstained": false,
       "validCitations": 2,
       "citations": 2,
-      "searchMs": 33.0017
+      "searchMs": 30.6525
     },
     {
       "id": "library-15",
@@ -850,7 +850,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 31.1811
+      "searchMs": 28.2151
     },
     {
       "id": "library-16",
@@ -869,7 +869,7 @@
       "abstained": false,
       "validCitations": 2,
       "citations": 2,
-      "searchMs": 22.8771
+      "searchMs": 28.9708
     },
     {
       "id": "library-17",
@@ -887,7 +887,7 @@
       "abstained": false,
       "validCitations": 3,
       "citations": 3,
-      "searchMs": 22.7832
+      "searchMs": 27.0824
     },
     {
       "id": "library-18",
@@ -904,7 +904,7 @@
       "abstained": false,
       "validCitations": 2,
       "citations": 2,
-      "searchMs": 28.463
+      "searchMs": 30.6414
     },
     {
       "id": "library-19",
@@ -916,7 +916,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 28.5347
+      "searchMs": 28.8039
     },
     {
       "id": "library-20",
@@ -928,7 +928,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 33.9454
+      "searchMs": 28.5355
     },
     {
       "id": "library-11",
@@ -947,7 +947,7 @@
       "abstained": false,
       "validCitations": 3,
       "citations": 3,
-      "searchMs": 32.1628
+      "searchMs": 30.4947
     },
     {
       "id": "library-12",
@@ -967,7 +967,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 32.1062
+      "searchMs": 29.1135
     },
     {
       "id": "library-13",
@@ -987,7 +987,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 32.0415
+      "searchMs": 30.1376
     },
     {
       "id": "library-14",
@@ -1008,7 +1008,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 33.3113
+      "searchMs": 31.214
     },
     {
       "id": "library-15",
@@ -1024,7 +1024,7 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 30.128
+      "searchMs": 28.5278
     },
     {
       "id": "library-16",
@@ -1046,7 +1046,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 30.6815
+      "searchMs": 31.6777
     },
     {
       "id": "library-17",
@@ -1066,7 +1066,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 28.2599
+      "searchMs": 31.2832
     },
     {
       "id": "library-18",
@@ -1086,7 +1086,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 33.5355
+      "searchMs": 33.6397
     },
     {
       "id": "library-19",
@@ -1098,7 +1098,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 35.4783
+      "searchMs": 27.3458
     },
     {
       "id": "library-20",
@@ -1113,7 +1113,7 @@
       "abstained": true,
       "validCitations": 2,
       "citations": 2,
-      "searchMs": 34.5066
+      "searchMs": 28.3095
     },
     {
       "id": "studio-11",
@@ -1134,7 +1134,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.9052
+      "searchMs": 0.9232
     },
     {
       "id": "studio-12",
@@ -1150,7 +1150,7 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 0.2081
+      "searchMs": 0.2502
     },
     {
       "id": "studio-13",
@@ -1168,7 +1168,7 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 0.2134
+      "searchMs": 0.2326
     },
     {
       "id": "studio-14",
@@ -1186,7 +1186,7 @@
       "abstained": false,
       "validCitations": 3,
       "citations": 3,
-      "searchMs": 0.4674
+      "searchMs": 0.4812
     },
     {
       "id": "studio-15",
@@ -1203,7 +1203,7 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 0.2094
+      "searchMs": 0.2382
     },
     {
       "id": "studio-16",
@@ -1219,7 +1219,7 @@
       "abstained": false,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 0.1593
+      "searchMs": 0.1711
     },
     {
       "id": "studio-17",
@@ -1239,7 +1239,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.5094
+      "searchMs": 0.5858
     },
     {
       "id": "studio-18",
@@ -1259,7 +1259,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.4016
+      "searchMs": 0.452
     },
     {
       "id": "studio-19",
@@ -1271,7 +1271,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 0.0617
+      "searchMs": 0.066
     },
     {
       "id": "studio-20",
@@ -1285,7 +1285,7 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 0.3266
+      "searchMs": 0.3107
     },
     {
       "id": "studio-11",
@@ -1302,7 +1302,7 @@
       "abstained": false,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 33.25
+      "searchMs": 26.9256
     },
     {
       "id": "studio-12",
@@ -1316,7 +1316,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 27.0339
+      "searchMs": 24.0803
     },
     {
       "id": "studio-13",
@@ -1332,7 +1332,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 22.9633
+      "searchMs": 23.9125
     },
     {
       "id": "studio-14",
@@ -1348,7 +1348,7 @@
       "abstained": false,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 52.9891
+      "searchMs": 27.1327
     },
     {
       "id": "studio-15",
@@ -1363,7 +1363,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 31.4662
+      "searchMs": 23.8469
     },
     {
       "id": "studio-16",
@@ -1377,7 +1377,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 28.8585
+      "searchMs": 25.4268
     },
     {
       "id": "studio-17",
@@ -1395,7 +1395,7 @@
       "abstained": false,
       "validCitations": 3,
       "citations": 3,
-      "searchMs": 30.306
+      "searchMs": 26.6442
     },
     {
       "id": "studio-18",
@@ -1411,7 +1411,7 @@
       "abstained": false,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 31.6414
+      "searchMs": 24.7981
     },
     {
       "id": "studio-19",
@@ -1423,7 +1423,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 29.3255
+      "searchMs": 24.2813
     },
     {
       "id": "studio-20",
@@ -1435,7 +1435,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 31.9916
+      "searchMs": 23.9717
     },
     {
       "id": "studio-11",
@@ -1456,7 +1456,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 34.9782
+      "searchMs": 24.5064
     },
     {
       "id": "studio-12",
@@ -1472,7 +1472,7 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 39.2942
+      "searchMs": 24.5177
     },
     {
       "id": "studio-13",
@@ -1490,7 +1490,7 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 36.6225
+      "searchMs": 24.56
     },
     {
       "id": "studio-14",
@@ -1508,7 +1508,7 @@
       "abstained": false,
       "validCitations": 3,
       "citations": 3,
-      "searchMs": 34.6808
+      "searchMs": 25.3227
     },
     {
       "id": "studio-15",
@@ -1525,7 +1525,7 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 27.1055
+      "searchMs": 36.5602
     },
     {
       "id": "studio-16",
@@ -1541,7 +1541,7 @@
       "abstained": false,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 25.8308
+      "searchMs": 24.2303
     },
     {
       "id": "studio-17",
@@ -1561,7 +1561,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 27.9572
+      "searchMs": 25.221
     },
     {
       "id": "studio-18",
@@ -1581,7 +1581,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 31.5724
+      "searchMs": 25.1978
     },
     {
       "id": "studio-19",
@@ -1593,7 +1593,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 27.1698
+      "searchMs": 25.5334
     },
     {
       "id": "studio-20",
@@ -1607,13 +1607,13 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 26.2632
+      "searchMs": 33.2433
     }
   ],
   "sameSizeEdit": {
-    "before": "2b01aecaf7bf",
-    "after": "3e12f23d8fed",
-    "indexMs": 241.11,
+    "before": "3eab250b032f",
+    "after": "2a517066f66d",
+    "indexMs": 217.04,
     "reused": 14,
     "embedded": 1,
     "changed": 1,
