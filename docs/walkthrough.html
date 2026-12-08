@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RepoLens walkthrough</title>
+<style>
+:root { color-scheme: dark; background:#101319; color:#ebedf2; font:16px/1.55 system-ui,sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; }
+main { max-width:970px; margin:auto; padding:clamp(22px,5vw,52px); }
+header { padding-bottom:22px; }
+h1 { margin:0; font-size:clamp(38px,7vw,68px); line-height:1.12; letter-spacing:-.065em; }
+h2 { margin:0 0 6px; font-size:18px; }
+p { margin:6px 0 10px; }
+.muted, small { color:#b4becd; }
+.label { color:#8cdec3; text-transform:uppercase; letter-spacing:.11em; font-size:11px; font-weight:700; }
+nav { margin:8px 0 18px; display:flex; flex-wrap:wrap; gap:8px; }
+button { font:inherit; color:inherit; background:#212734; border:1px solid #48546a; border-radius:6px; padding:7px 10px; cursor:pointer; }
+button:hover { background:#2b3443; }
+button:focus-visible { outline:2px solid #9de8d1; outline-offset:2px; }
+button[aria-pressed=true] { color:#101c1c; background:#9de8d1; border-color:#9de8d1; }
+.grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:12px; margin-top:12px; }
+.panel { border:1px solid #364257; border-radius:9px; background:#181e28; padding:16px; min-width:0; }
+.question { font-size:20px; font-weight:650; }
+pre { margin:12px 0 0; overflow:auto; font:13px/1.55 Consolas,monospace; background:#0f141d; padding:12px; }
+.output { overflow-wrap:anywhere; }
+.source { display:block; margin:6px 0; text-align:left; overflow-wrap:anywhere; max-width:100%; }
+.citation { font-size:12px; padding:1px 5px; margin-left:5px; }
+@media(max-width:700px){ .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="label">Interactive walkthrough · Parcel Service</p>
+<h1>RepoLens</h1>
+<p>Follow a checkout question to the source, then see what changes after an edit.</p>
+<p class="muted">This replay uses captured output from the RepoLens engine. It runs without VS Code or a model.</p>
+</header>
+<nav aria-label="Demo steps" id="steps"></nav>
+<section class="panel" aria-label="Question and index status">
+<p class="label">Question</p>
+<p id="question" class="question"></p>
+<p id="index" class="muted"></p>
+</section>
+<div class="grid">
+<section class="panel"><h2 id="status"></h2><div id="claims"></div><div id="sources"></div></section>
+<section class="panel"><h2 id="source-title">Source excerpt</h2><small id="source-info"></small><pre id="code" tabindex="0"></pre></section>
+</div>
+</main>
+<script>
+const runs = [{"title": "1. Inspect evidence", "question": "How does checkout calculate shipping, and when is the base fee waived?", "answer": {"status": "evidence", "claims": [{"text": "\"\"\"Calculate shipping and waive the base fee for larger baskets.\"\"\"", "sources": ["S1"]}, {"text": "shipping = delivery_fee(subtotal, zone)", "sources": ["S2"]}, {"text": "from rates import delivery_fee, estimate_days, normalize_region", "sources": ["S3"]}], "notice": null, "generationMs": null, "retrievalMs": 2.05}, "index": {"files": 3, "chunks": 15, "skipped": 0, "added": 3, "changed": 0, "removed": 0, "reused": 0, "embedded": 15, "limited": false, "snapshot": "2b01aecaf7bf", "indexMs": 348.02, "vectorizer": "character-trigrams-v1"}, "matches": [{"id": "S1", "path": "rates.py", "symbol": "delivery_fee", "start": 7, "end": 10, "text": "def delivery_fee(subtotal: Decimal, region: str) -> Decimal:\n    \"\"\"Calculate shipping and waive the base fee for larger baskets.\"\"\"\n    base = Decimal(\"0.00\") if subtotal >= FREE_DELIVERY_MINIMUM else Decimal(\"7.00\")\n    return base + (REMOTE_SURCHARGE if region == \"remote\" else Decimal(\"0.00\"))", "revision": "88b4c1c32339aa71acc69053d7bfa05193d1d11f55041684f5868ed97aae55f4", "matchedTerms": ["base", "calculate", "fee", "shipping"], "lexicalRank": 1, "vectorRank": 1, "similarity": 0.359, "rankScore": 0.032787, "inContext": true}, {"id": "S2", "path": "checkout.py", "symbol": "quote_order", "start": 13, "end": 18, "text": "def quote_order(items, region, express=False):\n    \"\"\"Build a customer quote including shipping and the expected arrival.\"\"\"\n    zone = normalize_region(region)\n    subtotal = subtotal_for(items)\n    shipping = delivery_fee(subtotal, zone)\n    return {\"total\": subtotal + shipping, \"shipping\": shipping, \"days\": estimate_days(zone, express)}", "revision": "f8dbe230c94091f451b9b708ee3695867bc9bc4b69496c4247e6e7febac6af8c", "matchedTerms": ["checkout", "fee", "shipping"], "lexicalRank": 2, "vectorRank": 2, "similarity": 0.324, "rankScore": 0.032258, "inContext": true}, {"id": "S3", "path": "checkout.py", "symbol": "\u003cmodule>", "start": 1, "end": 5, "text": "from decimal import Decimal\n\nfrom rates import delivery_fee, estimate_days, normalize_region\n\n", "revision": "f8dbe230c94091f451b9b708ee3695867bc9bc4b69496c4247e6e7febac6af8c", "matchedTerms": ["checkout", "fee"], "lexicalRank": 3, "vectorRank": 3, "similarity": 0.217, "rankScore": 0.031746, "inContext": true}, {"id": "S4", "path": "checkout.py", "symbol": "receipt_number", "start": 21, "end": 22, "text": "def receipt_number(order_id: int) -> str:\n    return f\"PARCEL-{order_id:06d}\"", "revision": "f8dbe230c94091f451b9b708ee3695867bc9bc4b69496c4247e6e7febac6af8c", "matchedTerms": ["checkout"], "lexicalRank": 4, "vectorRank": 5, "similarity": 0.105, "rankScore": 0.03101, "inContext": true}, {"id": "S5", "path": "checkout.py", "symbol": "subtotal_for", "start": 6, "end": 10, "text": "def subtotal_for(items: list[tuple[Decimal, int]]) -> Decimal:\n    \"\"\"Sum unit prices multiplied by the ordered quantities.\"\"\"\n    if any(quantity \u003c 1 for _, quantity in items):\n        raise ValueError(\"Item quantities must be positive\")\n    return sum((price * quantity for price, quantity in items), Decimal(\"0.00\"))", "revision": "f8dbe230c94091f451b9b708ee3695867bc9bc4b69496c4247e6e7febac6af8c", "matchedTerms": ["checkout"], "lexicalRank": 5, "vectorRank": 4, "similarity": 0.106, "rankScore": 0.03101, "inContext": true}], "retrievalMs": 2.05}, {"title": "2. Save a threshold change", "question": "What subtotal qualifies for free delivery?", "answer": {"status": "evidence", "claims": [{"text": "base = Decimal(\"0.00\") if subtotal >= FREE_DELIVERY_MINIMUM else Decimal(\"7.00\")", "sources": ["S1"]}, {"text": "shipping = delivery_fee(subtotal, zone)", "sources": ["S2"]}, {"text": "FREE_DELIVERY_MINIMUM = Decimal(\"60.00\")", "sources": ["S3"]}], "notice": null, "generationMs": null, "retrievalMs": 1.83}, "index": {"files": 3, "chunks": 15, "skipped": 0, "added": 0, "changed": 1, "removed": 0, "reused": 14, "embedded": 1, "limited": false, "snapshot": "6f06f657eaf2", "indexMs": 210.86, "vectorizer": "character-trigrams-v1"}, "matches": [{"id": "S1", "path": "rates.py", "symbol": "delivery_fee", "start": 7, "end": 10, "text": "def delivery_fee(subtotal: Decimal, region: str) -> Decimal:\n    \"\"\"Calculate shipping and waive the base fee for larger baskets.\"\"\"\n    base = Decimal(\"0.00\") if subtotal >= FREE_DELIVERY_MINIMUM else Decimal(\"7.00\")\n    return base + (REMOTE_SURCHARGE if region == \"remote\" else Decimal(\"0.00\"))", "revision": "9e8798aa625beda12bdc378133b1ab5eca6a2e4f145b92bb165dc79a7004b34e", "matchedTerms": ["delivery", "free", "subtotal"], "lexicalRank": 1, "vectorRank": 1, "similarity": 0.458, "rankScore": 0.032787, "inContext": true}, {"id": "S2", "path": "checkout.py", "symbol": "quote_order", "start": 13, "end": 18, "text": "def quote_order(items, region, express=False):\n    \"\"\"Build a customer quote including shipping and the expected arrival.\"\"\"\n    zone = normalize_region(region)\n    subtotal = subtotal_for(items)\n    shipping = delivery_fee(subtotal, zone)\n    return {\"total\": subtotal + shipping, \"shipping\": shipping, \"days\": estimate_days(zone, express)}", "revision": "f8dbe230c94091f451b9b708ee3695867bc9bc4b69496c4247e6e7febac6af8c", "matchedTerms": ["delivery", "subtotal"], "lexicalRank": 3, "vectorRank": 2, "similarity": 0.366, "rankScore": 0.032002, "inContext": true}, {"id": "S3", "path": "rates.py", "symbol": "\u003cmodule>", "start": 1, "end": 6, "text": "from decimal import Decimal\n\nFREE_DELIVERY_MINIMUM = Decimal(\"60.00\")\nREMOTE_SURCHARGE = Decimal(\"5.00\")\n\n", "revision": "9e8798aa625beda12bdc378133b1ab5eca6a2e4f145b92bb165dc79a7004b34e", "matchedTerms": ["delivery", "free"], "lexicalRank": 2, "vectorRank": 3, "similarity": 0.354, "rankScore": 0.032002, "inContext": true}, {"id": "S4", "path": "checkout.py", "symbol": "subtotal_for", "start": 6, "end": 10, "text": "def subtotal_for(items: list[tuple[Decimal, int]]) -> Decimal:\n    \"\"\"Sum unit prices multiplied by the ordered quantities.\"\"\"\n    if any(quantity \u003c 1 for _, quantity in items):\n        raise ValueError(\"Item quantities must be positive\")\n    return sum((price * quantity for price, quantity in items), Decimal(\"0.00\"))", "revision": "f8dbe230c94091f451b9b708ee3695867bc9bc4b69496c4247e6e7febac6af8c", "matchedTerms": ["subtotal"], "lexicalRank": 4, "vectorRank": 4, "similarity": 0.338, "rankScore": 0.03125, "inContext": true}, {"id": "S5", "path": "checkout.py", "symbol": "\u003cmodule>", "start": 1, "end": 5, "text": "from decimal import Decimal\n\nfrom rates import delivery_fee, estimate_days, normalize_region\n\n", "revision": "f8dbe230c94091f451b9b708ee3695867bc9bc4b69496c4247e6e7febac6af8c", "matchedTerms": ["delivery"], "lexicalRank": 5, "vectorRank": 5, "similarity": 0.283, "rankScore": 0.030769, "inContext": true}], "retrievalMs": 1.83}, {"title": "3. Ask an unsupported question", "question": "Where is warehouse refrigeration configured?", "answer": {"status": "insufficient", "claims": [], "notice": null, "generationMs": null, "retrievalMs": 0.73}, "index": {"files": 3, "chunks": 15, "skipped": 0, "added": 0, "changed": 0, "removed": 0, "reused": 15, "embedded": 0, "limited": false, "snapshot": "6f06f657eaf2", "indexMs": 228.62, "vectorizer": "character-trigrams-v1"}, "matches": [], "retrievalMs": 0.73}];
+const byId = (id) => document.getElementById(id);
+function node(tag, content) {
+  const item = document.createElement(tag);
+  item.textContent = content;
+  return item;
+}
+function open(match) {
+  byId("source-title").textContent = match ? match.path + ":" + match.start + "–" + match.end : "Source excerpt";
+  byId("source-info").textContent = match ? [
+    match.symbol, "BM25 " + (match.lexicalRank ?? "—"), "Vector " + (match.vectorRank ?? "—"),
+    "Fusion " + match.rankScore,
+  ].join(" · ") : "";
+  byId("code").textContent = match ? match.text.split("\n").map((line, index) =>
+    String(match.start + index).padStart(3) + "  " + line).join("\n") : "No matching excerpt selected.";
+}
+function render(index) {
+  const run = runs[index];
+  for (const [i, button] of Array.from(byId("steps").children).entries()) {
+    button.setAttribute("aria-pressed", String(index === i));
+  }
+  byId("question").textContent = run.question;
+  const state = run.index;
+  byId("index").textContent = "Snapshot " + state.snapshot + " · " + state.files + " files · " + state.reused
+    + " vectors reused · " + state.embedded + " embedded" + (state.changed ? " · " + state.changed + " file changed" : "");
+  const sufficient = run.answer.status !== "insufficient";
+  byId("status").textContent = sufficient ? "Source evidence" : "Insufficient evidence";
+  byId("claims").replaceChildren();
+  if (!sufficient) byId("claims").append(node("p", "This sample contains pricing, checkout, and tracking code. Try asking about one of those areas."));
+  for (const claim of run.answer.claims) {
+    const row = node("p", claim.text);
+    row.className = "output";
+    for (const id of claim.sources) {
+      const link = node("button", id);
+      link.className = "citation";
+      link.addEventListener("click", () => open(run.matches.find(match => match.id === id)));
+      row.append(link);
+    }
+    byId("claims").append(row);
+  }
+  byId("sources").replaceChildren();
+  for (const match of run.matches) {
+    const link = node("button", match.id + " · " + match.path + " · " + match.symbol);
+    link.className = "source";
+    link.addEventListener("click", () => open(match));
+    byId("sources").append(link);
+  }
+  const changed = index === 1 ? run.matches.find(match => match.text.includes('Decimal("60.00")')) : undefined;
+  open(sufficient ? (changed ?? run.matches[0]) : undefined);
+}
+for (const [i, run] of runs.entries()) {
+  const button = node("button", run.title);
+  button.addEventListener("click", () => render(i));
+  byId("steps").append(button);
+}
+render(0);
+</script>
+</body>
+</html>

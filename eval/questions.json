@@ -1,0 +1,529 @@
+[
+  {
+    "id": "parcel_service-1",
+    "repo": "parcel_service",
+    "split": "dev",
+    "query": "delivery_fee",
+    "expected": [
+      "rates.py:delivery_fee"
+    ]
+  },
+  {
+    "id": "parcel_service-2",
+    "repo": "parcel_service",
+    "split": "dev",
+    "query": "Where is the delivery fee calculated?",
+    "expected": [
+      "rates.py:delivery_fee"
+    ]
+  },
+  {
+    "id": "parcel_service-3",
+    "repo": "parcel_service",
+    "split": "dev",
+    "query": "What is the remote surcharge?",
+    "expected": [
+      "rates.py:<module>",
+      "rates.py:delivery_fee"
+    ]
+  },
+  {
+    "id": "parcel_service-4",
+    "repo": "parcel_service",
+    "split": "dev",
+    "query": "estimate_days",
+    "expected": [
+      "rates.py:estimate_days"
+    ]
+  },
+  {
+    "id": "parcel_service-5",
+    "repo": "parcel_service",
+    "split": "dev",
+    "query": "Which regions are accepted?",
+    "expected": [
+      "rates.py:normalize_region"
+    ]
+  },
+  {
+    "id": "parcel_service-6",
+    "repo": "parcel_service",
+    "split": "dev",
+    "query": "Where are order quantities validated?",
+    "expected": [
+      "checkout.py:subtotal_for"
+    ]
+  },
+  {
+    "id": "parcel_service-7",
+    "repo": "parcel_service",
+    "split": "dev",
+    "query": "Show receipt_number",
+    "expected": [
+      "checkout.py:receipt_number"
+    ]
+  },
+  {
+    "id": "parcel_service-8",
+    "repo": "parcel_service",
+    "split": "dev",
+    "query": "What happens if a Parcel has never been scanned?",
+    "expected": [
+      "tracking.py:Parcel.current_location"
+    ]
+  },
+  {
+    "id": "parcel_service-9",
+    "repo": "parcel_service",
+    "split": "dev",
+    "query": "Where is warehouse refrigeration configured?",
+    "expected": []
+  },
+  {
+    "id": "parcel_service-10",
+    "repo": "parcel_service",
+    "split": "dev",
+    "query": "Who approves employee vacation?",
+    "expected": []
+  },
+  {
+    "id": "parcel_service-11",
+    "repo": "parcel_service",
+    "split": "holdout",
+    "query": "How does checkout calculate shipping and when is the base fee waived?",
+    "expected": [
+      "checkout.py:quote_order",
+      "rates.py:delivery_fee"
+    ]
+  },
+  {
+    "id": "parcel_service-12",
+    "repo": "parcel_service",
+    "split": "holdout",
+    "query": "Where is the amount that triggers free delivery?",
+    "expected": [
+      "rates.py:<module>",
+      "rates.py:delivery_fee"
+    ]
+  },
+  {
+    "id": "parcel_service-13",
+    "repo": "parcel_service",
+    "split": "holdout",
+    "query": "How does express change estimated transit time?",
+    "expected": [
+      "rates.py:estimate_days"
+    ]
+  },
+  {
+    "id": "parcel_service-14",
+    "repo": "parcel_service",
+    "split": "holdout",
+    "query": "Where do unknown delivery zones get rejected?",
+    "expected": [
+      "rates.py:normalize_region"
+    ]
+  },
+  {
+    "id": "parcel_service-15",
+    "repo": "parcel_service",
+    "split": "holdout",
+    "query": "Where does the checkout subtotal use item price and quantity?",
+    "expected": [
+      "checkout.py:subtotal_for"
+    ]
+  },
+  {
+    "id": "parcel_service-16",
+    "repo": "parcel_service",
+    "split": "holdout",
+    "query": "How is the parcel receipt formatted?",
+    "expected": [
+      "checkout.py:receipt_number"
+    ]
+  },
+  {
+    "id": "parcel_service-17",
+    "repo": "parcel_service",
+    "split": "holdout",
+    "query": "Where does Depot.record_scan update the count?",
+    "expected": [
+      "tracking.py:Depot.record_scan"
+    ]
+  },
+  {
+    "id": "parcel_service-18",
+    "repo": "parcel_service",
+    "split": "holdout",
+    "query": "Where does Parcel.record_scan save a location?",
+    "expected": [
+      "tracking.py:Parcel.record_scan"
+    ]
+  },
+  {
+    "id": "parcel_service-19",
+    "repo": "parcel_service",
+    "split": "holdout",
+    "query": "How many coupons may a customer redeem?",
+    "expected": []
+  },
+  {
+    "id": "parcel_service-20",
+    "repo": "parcel_service",
+    "split": "holdout",
+    "query": "Where is automatic currency conversion performed?",
+    "expected": []
+  },
+  {
+    "id": "library-1",
+    "repo": "library",
+    "split": "dev",
+    "query": "due_date",
+    "expected": [
+      "loans.py:due_date"
+    ]
+  },
+  {
+    "id": "library-2",
+    "repo": "library",
+    "split": "dev",
+    "query": "What blocks a renewal?",
+    "expected": [
+      "loans.py:renew_loan"
+    ]
+  },
+  {
+    "id": "library-3",
+    "repo": "library",
+    "split": "dev",
+    "query": "Where are overdue days counted?",
+    "expected": [
+      "loans.py:overdue_days"
+    ]
+  },
+  {
+    "id": "library-4",
+    "repo": "library",
+    "split": "dev",
+    "query": "Find normalize_isbn",
+    "expected": [
+      "catalog.py:normalize_isbn"
+    ]
+  },
+  {
+    "id": "library-5",
+    "repo": "library",
+    "split": "dev",
+    "query": "Where is sorting by author implemented?",
+    "expected": [
+      "catalog.py:sorted_shelf"
+    ]
+  },
+  {
+    "id": "library-6",
+    "repo": "library",
+    "split": "dev",
+    "query": "How is the late fee capped?",
+    "expected": [
+      "returns.py:fine_for_days"
+    ]
+  },
+  {
+    "id": "library-7",
+    "repo": "library",
+    "split": "dev",
+    "query": "Which function returns the fine along with the late days?",
+    "expected": [
+      "returns.py:settle_return"
+    ]
+  },
+  {
+    "id": "library-8",
+    "repo": "library",
+    "split": "dev",
+    "query": "Where is WaitList.add defined?",
+    "expected": [
+      "catalog.py:WaitList.add"
+    ]
+  },
+  {
+    "id": "library-9",
+    "repo": "library",
+    "split": "dev",
+    "query": "Where is biometric door access handled?",
+    "expected": []
+  },
+  {
+    "id": "library-10",
+    "repo": "library",
+    "split": "dev",
+    "query": "What is the aquarium feeding schedule?",
+    "expected": []
+  },
+  {
+    "id": "library-11",
+    "repo": "library",
+    "split": "holdout",
+    "query": "How long does someone have to bring back a book?",
+    "expected": [
+      "loans.py:due_date",
+      "loans.py:<module>"
+    ]
+  },
+  {
+    "id": "library-12",
+    "repo": "library",
+    "split": "holdout",
+    "query": "What if another patron has reserved the borrowed title?",
+    "expected": [
+      "loans.py:renew_loan"
+    ]
+  },
+  {
+    "id": "library-13",
+    "repo": "library",
+    "split": "holdout",
+    "query": "Can an early return have negative overdue days?",
+    "expected": [
+      "loans.py:overdue_days"
+    ]
+  },
+  {
+    "id": "library-14",
+    "repo": "library",
+    "split": "holdout",
+    "query": "How can lookup find titles if ISBN formatting differs?",
+    "expected": [
+      "catalog.py:find_title",
+      "catalog.py:normalize_isbn"
+    ]
+  },
+  {
+    "id": "library-15",
+    "repo": "library",
+    "split": "holdout",
+    "query": "What breaks ties when two books share an author?",
+    "expected": [
+      "catalog.py:sorted_shelf"
+    ]
+  },
+  {
+    "id": "library-16",
+    "repo": "library",
+    "split": "holdout",
+    "query": "How do late days become a dollar penalty on return?",
+    "expected": [
+      "returns.py:settle_return",
+      "returns.py:fine_for_days",
+      "loans.py:overdue_days"
+    ]
+  },
+  {
+    "id": "library-17",
+    "repo": "library",
+    "split": "holdout",
+    "query": "Where does ReadingList.add prevent duplicate titles?",
+    "expected": [
+      "catalog.py:ReadingList.add"
+    ]
+  },
+  {
+    "id": "library-18",
+    "repo": "library",
+    "split": "holdout",
+    "query": "Where does adding a patron append to a waiting list?",
+    "expected": [
+      "catalog.py:WaitList.add"
+    ]
+  },
+  {
+    "id": "library-19",
+    "repo": "library",
+    "split": "holdout",
+    "query": "Where is a renewal confirmation email sent?",
+    "expected": []
+  },
+  {
+    "id": "library-20",
+    "repo": "library",
+    "split": "holdout",
+    "query": "What search provider ranks titles by popularity?",
+    "expected": []
+  },
+  {
+    "id": "studio-1",
+    "repo": "studio",
+    "split": "dev",
+    "query": "session_end",
+    "expected": [
+      "sessions.py:session_end"
+    ]
+  },
+  {
+    "id": "studio-2",
+    "repo": "studio",
+    "split": "dev",
+    "query": "How is booking overlap detected?",
+    "expected": [
+      "sessions.py:overlaps"
+    ]
+  },
+  {
+    "id": "studio-3",
+    "repo": "studio",
+    "split": "dev",
+    "query": "Find available",
+    "expected": [
+      "sessions.py:available"
+    ]
+  },
+  {
+    "id": "studio-4",
+    "repo": "studio",
+    "split": "dev",
+    "query": "What changes hourly_charge on weekends?",
+    "expected": [
+      "invoices.py:hourly_charge"
+    ]
+  },
+  {
+    "id": "studio-5",
+    "repo": "studio",
+    "split": "dev",
+    "query": "Where is the refund amount calculated?",
+    "expected": [
+      "invoices.py:refund_amount"
+    ]
+  },
+  {
+    "id": "studio-6",
+    "repo": "studio",
+    "split": "dev",
+    "query": "Which function floors the invoice total?",
+    "expected": [
+      "invoices.py:invoice_total"
+    ]
+  },
+  {
+    "id": "studio-7",
+    "repo": "studio",
+    "split": "dev",
+    "query": "What determines PodcastRoom capacity?",
+    "expected": [
+      "rooms.py:PodcastRoom.capacity"
+    ]
+  },
+  {
+    "id": "studio-8",
+    "repo": "studio",
+    "split": "dev",
+    "query": "Find select_room",
+    "expected": [
+      "rooms.py:select_room"
+    ]
+  },
+  {
+    "id": "studio-9",
+    "repo": "studio",
+    "split": "dev",
+    "query": "How are restaurant allergy labels generated?",
+    "expected": []
+  },
+  {
+    "id": "studio-10",
+    "repo": "studio",
+    "split": "dev",
+    "query": "Where is antivirus software configured?",
+    "expected": []
+  },
+  {
+    "id": "studio-11",
+    "repo": "studio",
+    "split": "holdout",
+    "query": "How much time is reserved to reset a room after a session?",
+    "expected": [
+      "sessions.py:session_end",
+      "sessions.py:<module>"
+    ]
+  },
+  {
+    "id": "studio-12",
+    "repo": "studio",
+    "split": "holdout",
+    "query": "Can bookings touch at their endpoints without conflicting?",
+    "expected": [
+      "sessions.py:overlaps"
+    ]
+  },
+  {
+    "id": "studio-13",
+    "repo": "studio",
+    "split": "holdout",
+    "query": "How does the calendar get checked for a free slot?",
+    "expected": [
+      "sessions.py:available",
+      "sessions.py:session_end",
+      "sessions.py:overlaps"
+    ]
+  },
+  {
+    "id": "studio-14",
+    "repo": "studio",
+    "split": "holdout",
+    "query": "How is the price per minute converted from the hourly rate?",
+    "expected": [
+      "invoices.py:hourly_charge"
+    ]
+  },
+  {
+    "id": "studio-15",
+    "repo": "studio",
+    "split": "holdout",
+    "query": "When do customers lose half their payment?",
+    "expected": [
+      "invoices.py:refund_amount",
+      "invoices.py:<module>"
+    ]
+  },
+  {
+    "id": "studio-16",
+    "repo": "studio",
+    "split": "holdout",
+    "query": "Can account credit make the invoice negative?",
+    "expected": [
+      "invoices.py:invoice_total"
+    ]
+  },
+  {
+    "id": "studio-17",
+    "repo": "studio",
+    "split": "holdout",
+    "query": "How does RehearsalRoom.capacity translate floor area into places?",
+    "expected": [
+      "rooms.py:RehearsalRoom.capacity"
+    ]
+  },
+  {
+    "id": "studio-18",
+    "repo": "studio",
+    "split": "holdout",
+    "query": "How is the first room that can fit the group chosen?",
+    "expected": [
+      "rooms.py:select_room"
+    ]
+  },
+  {
+    "id": "studio-19",
+    "repo": "studio",
+    "split": "holdout",
+    "query": "Where does the chargeback dispute get uploaded?",
+    "expected": []
+  },
+  {
+    "id": "studio-20",
+    "repo": "studio",
+    "split": "holdout",
+    "query": "How does equipment maintenance trigger a booking notification?",
+    "expected": []
+  }
+]

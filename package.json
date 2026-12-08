@@ -1,0 +1,104 @@
+{
+  "name": "repolens",
+  "displayName": "RepoLens",
+  "publisher": "sharan",
+  "description": "Inspect Python repository answers, source citations, and retrieval in VS Code.",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:repolens.chatView"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "repolens.openDemo",
+        "title": "RepoLens: Open Sample Repository"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "repolens-sidebar",
+          "title": "RepoLens",
+          "icon": "$(search)"
+        }
+      ]
+    },
+    "views": {
+      "repolens-sidebar": [
+        {
+          "type": "webview",
+          "id": "repolens.chatView",
+          "name": "Repository Explorer"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "RepoLens",
+      "properties": {
+        "repolens.pythonExecutable": {
+          "type": "string",
+          "default": "python",
+          "scope": "application",
+          "description": "Python 3.12+ executable or absolute path. On macOS or Linux, use python3 if needed."
+        },
+        "repolens.embedding": {
+          "type": "string",
+          "enum": [
+            "character",
+            "minilm"
+          ],
+          "default": "character",
+          "scope": "application",
+          "description": "Use offline character trigrams or an already downloaded MiniLM encoder."
+        },
+        "repolens.ollamaModel": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Optional installed Ollama model on 127.0.0.1:11434. Leave blank for source evidence mode."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "node --test test/*.test.cjs",
+    "package": "npm run compile && python scripts/package_vsix.py"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "@types/vscode": "^1.125.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Indexing requires a trusted workspace."
+    },
+    "virtualWorkspaces": false
+  }
+}
