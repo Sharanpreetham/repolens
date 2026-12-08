@@ -6,7 +6,7 @@
 
 The extension includes a sample repository and runs in **source evidence mode** with Python alone. Optional MiniLM embeddings add a semantic retrieval experiment. An installed local Ollama model can turn the retrieved evidence into short answers with source links.
 
-## Try it in 90 seconds
+## Try the sample
 
 [Open the interactive walkthrough](docs/walkthrough.html) for a replay of the sample with captured engine output, including a saved edit and an unsupported question. If viewing on GitHub, download the HTML file and open it locally.
 
