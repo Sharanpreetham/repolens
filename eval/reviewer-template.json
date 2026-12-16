@@ -1,0 +1,25 @@
+{
+  "reviewer": "reviewer-a",
+  "repository": "https://github.com/OWNER/REPO",
+  "commit": "REPLACE_WITH_FULL_40_CHARACTER_COMMIT_SHA",
+  "questions": [
+    {
+      "id": "q01",
+      "query": "Replace with a question about the repository.",
+      "kind": "behavior",
+      "rationale": "Explain briefly which behavior the labeled lines show.",
+      "groups": [
+        [
+          {"path": "package/example.py", "start": 12, "end": 14}
+        ]
+      ]
+    },
+    {
+      "id": "q02",
+      "query": "Replace with a plausible question the repository cannot answer.",
+      "kind": "unsupported",
+      "rationale": "Describe where you checked for this behavior and what was missing.",
+      "groups": []
+    }
+  ]
+}
