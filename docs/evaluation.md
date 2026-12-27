@@ -1,5 +1,33 @@
 # Evaluation
 
+## Published packages
+
+`eval/docstring_benchmark.py` downloads six pinned wheels from PyPI and samples 100 functions from each (seed 0). The query is the first sentence of the docstring. The only correct answer is that function, matched by file and qualified symbol.
+
+- **Leakage control.** Module, class and function docstrings are blanked before indexing. Line numbers do not move. A unit test checks that no docstring text survives. Comments stay, as they would in a real repository.
+- **Exclusions.** Sentences under five words, sentences used by more than one function, and overloaded symbols are dropped because they have no single right answer.
+- **No tuning.** The retrieval settings are the released defaults. Nothing was adjusted after seeing these results.
+
+| Questions | Strategy | Recall@1 | Recall@5 | MRR@10 |
+| --- | --- | ---: | ---: | ---: |
+| All 600 | BM25 | 39.5% | 67.5% | 0.510 |
+| | Character trigrams | 38.0% | 65.0% | 0.496 |
+| | Hybrid | 38.3% | 71.0% | 0.518 |
+| 131 sharing no word with the function name | BM25 | 15.3% | 35.9% | 0.245 |
+| | Character trigrams | 17.6% | 38.9% | 0.264 |
+| | Hybrid | 13.7% | 39.7% | 0.243 |
+
+The paired bootstrap interval for hybrid minus BM25 Recall@5 is +0.8 to +6.2 points on all questions, and -3.1 to +10.7 on the 131 harder ones, so the gain is not established there.
+
+Docstrings are written by people who know the code, so they are not the same as a newcomer's questions. A related function can also be a reasonable answer that this scoring counts as wrong. MiniLM has not been run on this set. [Per-question ranks](../eval/results-docstrings.json) are included.
+
+```shell
+python -B eval/docstring_benchmark.py --output results-docstrings.json
+python -B eval/docstring_benchmark.py --embedding minilm --output results-docstrings-minilm.json
+```
+
+## Authored fixtures
+
 The 60-question suite covers exact lookup, paraphrased behavior, multi-file evidence, duplicate method names, and deliberately unsupported questions. Each answerable row identifies one or more expected file and qualified-symbol pairs. The benchmark records SHA-256 fingerprints for the fixtures and the labeling file.
 
 The fixtures are the bundled Parcel Service workspace and two authored projects, Library Loans and Studio Bookings. Each contains three Python source files and about 15 chunks. Each fixture contributes 10 development and 10 held-out questions. These fixtures are small and authored alongside the system. The results estimate behavior on these tasks and require a broader independent corpus before generalizing to real repositories.

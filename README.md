@@ -8,9 +8,9 @@ The extension includes a sample repository and runs in **source evidence mode** 
 
 ## Try the sample
 
-[Download the interactive walkthrough](docs/walkthrough.html) for a replay of the sample with captured engine output, including a saved edit and an unsupported question. If viewing on GitHub, download the HTML file and open it locally.
+**[Open the live walkthrough](https://sharanpreetham.github.io/repolens/)** for a replay of the sample in your browser, with captured engine output, a saved edit and an unsupported question. Nothing to install.
 
-1. Install Python **3.12 or later** and VS Code **1.125 or later**. Build a VSIX with the **Build and test** commands below, then use VS Code **Extensions: Install from VSIX…** to install `dist/repolens-0.1.1.vsix`. If your Python command is `python3`, set **RepoLens: Python Executable** in User Settings.
+1. Install Python **3.12 or later** and VS Code **1.125 or later**. Download `repolens-0.1.1.vsix` from the [v0.1.1 release](https://github.com/Sharanpreetham/repolens/releases/tag/v0.1.1) and install it with VS Code **Extensions: Install from VSIX…**. If your Python command is `python3`, set **RepoLens: Python Executable** in User Settings.
 2. Run **RepoLens: Open Sample Repository** from the Command Palette and trust the copy when VS Code asks. Open **RepoLens** in the Activity Bar. Run the sample command again for a fresh copy you can edit.
 3. Ask **How does checkout calculate shipping, and when is the base fee waived?** Open a result in `rates.py`, then expand **Why this source?** to inspect the ranks.
 4. Change `50.00` to `60.00` in `rates.py` and save. Watch the snapshot change and the previous results get flagged. Ask **What subtotal qualifies for free delivery?** and open the citation for the new threshold.
@@ -43,15 +43,19 @@ flowchart LR
 
 ## Evaluation
 
-A 60-question labeled suite covers three small, authored Python fixtures. The published result uses the 30-question held-out split. **BM25 and the character hybrid both achieved 91.0% Recall@5**. BM25 placed the first relevant result slightly higher. All returned citation excerpts matched their saved source bytes and line ranges in these fixtures.
+**On six published packages** (requests, Flask, Click, HTTPX, NetworkX, Rich), 600 questions. Each question is the first sentence of a function's docstring and the answer is that function. All docstrings are removed before indexing, so a query cannot match its own text.
 
-| Strategy | Recall@5 | MRR@5 |
-| --- | ---: | ---: |
-| BM25 | 91.0% | 0.958 |
-| Character trigrams | 77.1% | 0.701 |
-| BM25 + character trigrams | 91.0% | 0.951 |
+| Strategy | Recall@1 | Recall@5 | MRR@10 |
+| --- | ---: | ---: | ---: |
+| BM25 | 39.5% | 67.5% | 0.510 |
+| Character trigrams | 38.0% | 65.0% | 0.496 |
+| BM25 + character trigrams | 38.3% | **71.0%** | 0.518 |
 
-See the [evaluation notes](docs/evaluation.md) for timing, abstention, failure cases, and reproduction commands. Citation integrity measures source location accuracy. It does not measure whether a generated claim follows from the source.
+The hybrid finds the target in the top five 3.5 points more often than BM25 (95% bootstrap interval 0.8 to 6.2). It is not better at rank one. When a question shares no word with the function name (131 questions), hybrid Recall@5 falls to 39.7%. That is the main weakness of lexical retrieval here.
+
+**On three small fixtures written alongside the system**, 30 held-out questions, 24 of them answerable: BM25 and the hybrid both reach 91.0% Recall@5. These fixtures are easier than real code, so treat the table above as the better estimate. They also cover citations, abstention and same-size edits, which the package benchmark does not.
+
+See the [evaluation notes](docs/evaluation.md) for method, timing, failure cases and reproduction commands. Citation integrity measures source location accuracy. It does not measure whether a generated claim follows from the source.
 
 ## Optional model modes
 
@@ -67,9 +71,10 @@ npm ci
 npm test
 python -B -m unittest discover -s tests -v
 python -B eval/benchmark.py --split holdout --output results.json
+python -B eval/docstring_benchmark.py
 npm run package
 ```
 
 The VSIX and SHA-256 checksum appear in `dist/`. For a development run, open this directory in desktop VS Code, build the extension with `npm run compile`, and use the **Run Extension** launch configuration. The editor watches Python files and Git ignore files for changes. Every query checks saved files again for correctness.
 
-Python is the release language. The worker uses bounded scans and linear vector search, and the published measurements use small fixtures. [Engineering decisions, limits, and interview walkthrough](docs/case-study.md).
+Python is the release language. The worker uses bounded scans and linear vector search, and the largest package measured has 282 files. [Engineering decisions, limits, and interview walkthrough](docs/case-study.md).

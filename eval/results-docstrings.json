@@ -1,0 +1,6808 @@
+{
+ "seed": 0,
+ "vectorizer": "character",
+ "pins": [
+  "requests==2.32.3",
+  "flask==3.0.3",
+  "click==8.1.7",
+  "httpx==0.27.2",
+  "networkx==3.3",
+  "rich==13.9.2"
+ ],
+ "packages": [
+  {
+   "package": "click-8.1.7-py3-none-any.whl",
+   "files": 16,
+   "chunks": 656,
+   "limited": false
+  },
+  {
+   "package": "flask-3.0.3-py3-none-any.whl",
+   "files": 24,
+   "chunks": 489,
+   "limited": false
+  },
+  {
+   "package": "httpx-0.27.2-py3-none-any.whl",
+   "files": 24,
+   "chunks": 618,
+   "limited": false
+  },
+  {
+   "package": "networkx-3.3-py3-none-any.whl",
+   "files": 282,
+   "chunks": 3817,
+   "limited": false
+  },
+  {
+   "package": "requests-2.32.3-py3-none-any.whl",
+   "files": 18,
+   "chunks": 341,
+   "limited": false
+  },
+  {
+   "package": "rich-13.9.2-py3-none-any.whl",
+   "files": 78,
+   "chunks": 1446,
+   "limited": false
+  }
+ ],
+ "overall": {
+  "questions": 600,
+  "bm25": {
+   "recallAt1": 0.395,
+   "recallAt5": 0.675,
+   "mrrAt10": 0.51
+  },
+  "vector": {
+   "recallAt1": 0.38,
+   "recallAt5": 0.65,
+   "mrrAt10": 0.496
+  },
+  "hybrid": {
+   "recallAt1": 0.383,
+   "recallAt5": 0.71,
+   "mrrAt10": 0.518
+  }
+ },
+ "noNameOverlap": {
+  "questions": 131,
+  "bm25": {
+   "recallAt1": 0.153,
+   "recallAt5": 0.359,
+   "mrrAt10": 0.245
+  },
+  "vector": {
+   "recallAt1": 0.176,
+   "recallAt5": 0.389,
+   "mrrAt10": 0.264
+  },
+  "hybrid": {
+   "recallAt1": 0.137,
+   "recallAt5": 0.397,
+   "mrrAt10": 0.243
+  }
+ },
+ "perPackage": {
+  "click": {
+   "questions": 100,
+   "bm25": {
+    "recallAt1": 0.23,
+    "recallAt5": 0.57,
+    "mrrAt10": 0.371
+   },
+   "vector": {
+    "recallAt1": 0.3,
+    "recallAt5": 0.59,
+    "mrrAt10": 0.418
+   },
+   "hybrid": {
+    "recallAt1": 0.28,
+    "recallAt5": 0.62,
+    "mrrAt10": 0.413
+   }
+  },
+  "flask": {
+   "questions": 100,
+   "bm25": {
+    "recallAt1": 0.35,
+    "recallAt5": 0.66,
+    "mrrAt10": 0.47
+   },
+   "vector": {
+    "recallAt1": 0.4,
+    "recallAt5": 0.63,
+    "mrrAt10": 0.506
+   },
+   "hybrid": {
+    "recallAt1": 0.37,
+    "recallAt5": 0.71,
+    "mrrAt10": 0.518
+   }
+  },
+  "httpx": {
+   "questions": 100,
+   "bm25": {
+    "recallAt1": 0.34,
+    "recallAt5": 0.67,
+    "mrrAt10": 0.475
+   },
+   "vector": {
+    "recallAt1": 0.38,
+    "recallAt5": 0.66,
+    "mrrAt10": 0.506
+   },
+   "hybrid": {
+    "recallAt1": 0.32,
+    "recallAt5": 0.74,
+    "mrrAt10": 0.492
+   }
+  },
+  "networkx": {
+   "questions": 100,
+   "bm25": {
+    "recallAt1": 0.55,
+    "recallAt5": 0.75,
+    "mrrAt10": 0.649
+   },
+   "vector": {
+    "recallAt1": 0.38,
+    "recallAt5": 0.67,
+    "mrrAt10": 0.507
+   },
+   "hybrid": {
+    "recallAt1": 0.51,
+    "recallAt5": 0.77,
+    "mrrAt10": 0.62
+   }
+  },
+  "requests": {
+   "questions": 100,
+   "bm25": {
+    "recallAt1": 0.44,
+    "recallAt5": 0.69,
+    "mrrAt10": 0.541
+   },
+   "vector": {
+    "recallAt1": 0.47,
+    "recallAt5": 0.75,
+    "mrrAt10": 0.579
+   },
+   "hybrid": {
+    "recallAt1": 0.42,
+    "recallAt5": 0.71,
+    "mrrAt10": 0.542
+   }
+  },
+  "rich": {
+   "questions": 100,
+   "bm25": {
+    "recallAt1": 0.46,
+    "recallAt5": 0.71,
+    "mrrAt10": 0.555
+   },
+   "vector": {
+    "recallAt1": 0.35,
+    "recallAt5": 0.6,
+    "mrrAt10": 0.462
+   },
+   "hybrid": {
+    "recallAt1": 0.4,
+    "recallAt5": 0.71,
+    "mrrAt10": 0.523
+   }
+  }
+ },
+ "hybridMinusBm25RecallAt5": {
+  "all": [
+   0.008,
+   0.062
+  ],
+  "noNameOverlap": [
+   -0.031,
+   0.107
+  ]
+ },
+ "questions": [
+  {
+   "label": "click/shell_completion.py:ShellComplete.source",
+   "query": "Produce the shell script that defines the completion function.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/shell_completion.py:_is_incomplete_option",
+   "query": "Determine if the given parameter is an option that needs a value.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/_termui_impl.py:_pipepager",
+   "query": "Page through text by feeding it to another program.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/decorators.py:pass_obj",
+   "query": "Similar to :func:`pass_context`, but only pass the object on the context onwards (:attr:`Context.obj`).",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 7,
+    "vector": 5,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "click/types.py:ParamType.get_missing_message",
+   "query": "Optionally might return extra information about a missing parameter.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 6,
+    "vector": 8,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "click/testing.py:CliRunner.get_default_prog_name",
+   "query": "Given a command object it will return the default program name for it.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/shell_completion.py:add_completion_class",
+   "query": "Register a :class:`ShellComplete` subclass under the given name.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": 2,
+    "hybrid": 8
+   }
+  },
+  {
+   "label": "click/formatting.py:wrap_text",
+   "query": "A helper function that intelligently wraps text.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/testing.py:Result.stdout",
+   "query": "The standard output as unicode string.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/parser.py:_unpack_args",
+   "query": "Given an iterable of arguments and an iterable of nargs specifications, it returns a tuple with all the unpacked arguments at the first index and all remaining arguments as the second.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": 5,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/core.py:Group.add_command",
+   "query": "Registers another :class:`Command` with this group.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": 9,
+    "hybrid": 9
+   }
+  },
+  {
+   "label": "click/types.py:ParamType.get_metavar",
+   "query": "Returns the metavar default for this param if it provides one.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 2,
+    "vector": 3,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "click/core.py:BaseCommand.invoke",
+   "query": "Given a context, this invokes the command.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": 2,
+    "hybrid": 6
+   }
+  },
+  {
+   "label": "click/decorators.py:option",
+   "query": "Attaches an option to the command.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/utils.py:make_str",
+   "query": "Converts a value into a valid string.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/core.py:Context.fail",
+   "query": "Aborts the execution of the program with a specific error message.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": 4,
+    "vector": 7,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "click/core.py:Option.prompt_for_value",
+   "query": "This is an alternative flow that can be activated in the full value processing if a value does not exist.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/types.py:_NumberRangeBase._clamp",
+   "query": "Find the valid value to clamp to bound in the given direction.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 2,
+    "vector": null,
+    "hybrid": 6
+   }
+  },
+  {
+   "label": "click/core.py:BaseCommand._main_shell_completion",
+   "query": "Check if the shell is asking for tab completion, process that, then exit early.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 4,
+    "vector": 5,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "click/formatting.py:HelpFormatter.write_usage",
+   "query": "Writes a usage line into the buffer.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 4,
+    "vector": 6,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "click/core.py:Context.exit",
+   "query": "Exits the application with a given exit code.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 2,
+    "vector": 4,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "click/core.py:Context.with_resource",
+   "query": "Register a resource as if it were used in a ``with`` statement.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/formatting.py:HelpFormatter.section",
+   "query": "Helpful context manager that writes a paragraph, a heading, and the indents.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/termui.py:pause",
+   "query": "This command stops execution and waits for the user to press any key to continue.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/types.py:ParamType.shell_complete",
+   "query": "Return a list of :class:`~click.shell_completion.CompletionItem` objects for the incomplete value.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": 7,
+    "hybrid": 9
+   }
+  },
+  {
+   "label": "click/globals.py:resolve_color_default",
+   "query": "Internal helper to get the default value of the color flag.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 5,
+    "vector": 8,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "click/termui.py:confirm",
+   "query": "Prompts for confirmation (yes/no question).",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": 6,
+    "vector": null,
+    "hybrid": 10
+   }
+  },
+  {
+   "label": "click/formatting.py:HelpFormatter.write_heading",
+   "query": "Writes a heading into the buffer.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/formatting.py:HelpFormatter.write",
+   "query": "Writes a unicode string into the internal buffer.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/formatting.py:HelpFormatter.write_paragraph",
+   "query": "Writes a paragraph into the buffer.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/termui.py:secho",
+   "query": "This function combines :func:`echo` and :func:`style` into one call.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/core.py:Context.get_usage",
+   "query": "Helper method to get formatted usage string for the current context and command.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": null,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "click/decorators.py:group",
+   "query": "Creates a new :class:`Group` with a function as callback.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": 9,
+    "hybrid": 9
+   }
+  },
+  {
+   "label": "click/core.py:Parameter.get_default",
+   "query": "Get the default for the parameter.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/core.py:Group.command",
+   "query": "A shortcut decorator for declaring and attaching a command to the group.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 5,
+    "vector": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "click/termui.py:prompt",
+   "query": "Prompts a user for input.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": 7,
+    "vector": 5,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "click/utils.py:format_filename",
+   "query": "Format a filename as a string for display.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/core.py:BaseCommand.make_context",
+   "query": "This function when given an info name and arguments will kick off the parsing and create a new :class:`Context`.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 5,
+    "vector": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/_termui_impl.py:ProgressBar.update",
+   "query": "Update the progress bar by advancing a specified number of steps, and optionally set the ``current_item`` for this new position.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/utils.py:get_binary_stream",
+   "query": "Returns a system stream for byte processing.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/utils.py:LazyFile.close_intelligently",
+   "query": "This function only closes the file if it was opened by the lazy file wrapper.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": 6,
+    "vector": 6,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "click/_compat.py:get_best_encoding",
+   "query": "Returns the default stream encoding if not found.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 4,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/_termui_impl.py:_tempfilepager",
+   "query": "Page through text by invoking a program on a temporary file.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": 1,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/parser.py:split_arg_string",
+   "query": "Split an argument string as with :func:`shlex.split`, but don't fail if the string is incomplete.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/utils.py:_detect_program_name",
+   "query": "Determine the command used to run the program, for use in help text.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 4,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/core.py:MultiCommand.result_callback",
+   "query": "Adds a result callback to the command.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 2,
+    "vector": 3,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "click/utils.py:make_default_short_help",
+   "query": "Returns a condensed version of help string.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/shell_completion.py:_is_incomplete_argument",
+   "query": "Determine if the given parameter is an argument that can still accept values.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 6,
+    "vector": 2,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "click/shell_completion.py:ShellComplete.get_completions",
+   "query": "Determine the context and last complete command or parameter from the complete args.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": 6,
+    "vector": 8,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "click/formatting.py:HelpFormatter.indentation",
+   "query": "A context manager that increases the indentation.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "click/testing.py:CliRunner.invoke",
+   "query": "Invokes a command in an isolated environment.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/_compat.py:is_ascii_encoding",
+   "query": "Checks if a given encoding is ascii.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/testing.py:CliRunner.isolation",
+   "query": "A context manager that sets up the isolation for invoking of a command line tool.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/core.py:Parameter.get_error_hint",
+   "query": "Get a stringified version of the param for use in error messages to indicate which param caused the error.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/core.py:Command.get_help_option",
+   "query": "Returns the help option object.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/core.py:Context.set_parameter_source",
+   "query": "Set the source of a parameter.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/parser.py:OptionParser.add_option",
+   "query": "Adds a new option named `dest` to the parser.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 3,
+    "vector": 8,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "click/core.py:Command.get_help_option_names",
+   "query": "Returns the names for the help option.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/shell_completion.py:_resolve_context",
+   "query": "Produce the context hierarchy starting with the command and traversing the complete arguments.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": 1,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/_termui_impl.py:ProgressBar.generator",
+   "query": "Return a generator which yields the items added to the bar during construction, and updates the progress bar *after* the yielded block returns.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/types.py:Path.shell_complete",
+   "query": "Return a special completion marker that tells the completion system to use the shell to provide path completions for only directories or any paths.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 5,
+    "vector": 4,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "click/utils.py:safecall",
+   "query": "Wraps a function so that it swallows exceptions.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": 3,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/core.py:Context._make_sub_context",
+   "query": "Create a new context of the same type as this context, but for a new command.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": 1,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "click/core.py:Context.forward",
+   "query": "Similar to :meth:`invoke` but fills in default keyword arguments from the current context if the other command expects it.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": 4,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/types.py:ParamType.fail",
+   "query": "Helper method to fail with an invalid value message.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 3,
+    "vector": 5,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "click/decorators.py:command",
+   "query": "Creates a new :class:`Command` and uses the decorated function as callback.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": 7,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/core.py:Group.group",
+   "query": "A shortcut decorator for declaring and attaching a group to the group.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 3,
+    "vector": 5,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "click/termui.py:echo_via_pager",
+   "query": "This function takes a text and shows it via an environment specific pager on stdout.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "click/utils.py:get_app_dir",
+   "query": "Returns the config folder for the application.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/core.py:Command.collect_usage_pieces",
+   "query": "Returns all the pieces that go into the usage line and returns it as a list of strings.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 4,
+    "vector": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "click/decorators.py:pass_context",
+   "query": "Marks a callback as wanting to receive the current context object as first argument.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": 10,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/core.py:Parameter.type_cast_value",
+   "query": "Convert and validate a value against the option's :attr:`type`, :attr:`multiple`, and :attr:`nargs`.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 2,
+    "vector": 8,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "click/core.py:augment_usage_errors",
+   "query": "Context manager that attaches extra information to exceptions.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/core.py:Command.get_usage",
+   "query": "Formats the usage line into a string and returns it.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "click/termui.py:style",
+   "query": "Styles a text with ANSI styles and returns the new string.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/types.py:_NumberRangeBase._describe_range",
+   "query": "Describe the range for use in help text.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/core.py:Context.scope",
+   "query": "This helper method can be used with the context object to promote it to the current thread local (see :func:`get_current_context`).",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/shell_completion.py:get_completion_class",
+   "query": "Look up a registered :class:`ShellComplete` subclass by the name provided by the completion instruction environment variable.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 7,
+    "vector": 2,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "click/shell_completion.py:_start_of_option",
+   "query": "Check if the value looks like the start of an option.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "click/globals.py:pop_context",
+   "query": "Removes the top level from the stack.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": 2,
+    "vector": null,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "click/testing.py:Result.stderr",
+   "query": "The standard error as unicode string.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/utils.py:echo",
+   "query": "Print a message and newline to stdout or a file.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 4,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "click/core.py:BaseCommand.main",
+   "query": "This is the way to invoke a script with all the bells and whistles as a command line application.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/types.py:ParamType.convert",
+   "query": "Convert the value to the correct type.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 4,
+    "vector": 3,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "click/globals.py:get_current_context",
+   "query": "Returns the current click context.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/core.py:Command.format_epilog",
+   "query": "Writes the epilog into the formatter if it exists.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/termui.py:getchar",
+   "query": "Fetches a single character from the terminal and returns it.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": 4,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/utils.py:LazyFile.close",
+   "query": "Closes the underlying file, no matter what.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": 1,
+    "hybrid": 9
+   }
+  },
+  {
+   "label": "click/types.py:Choice.shell_complete",
+   "query": "Complete choices that start with the incomplete value.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/core.py:Context.lookup_default",
+   "query": "Get the default for a parameter from :attr:`default_map`.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 2,
+    "vector": 4,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "click/parser.py:OptionParser.add_argument",
+   "query": "Adds a positional argument named `dest` to the parser.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/types.py:ParamType.split_envvar_value",
+   "query": "Given a value from an environment variable this splits it up into small chunks depending on the defined envvar list splitter.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/_compat.py:_stream_is_misconfigured",
+   "query": "A stream is misconfigured if its encoding is ASCII.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/core.py:Command.format_usage",
+   "query": "Writes the usage line into the formatter.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "click/decorators.py:help_option",
+   "query": "Add a ``--help`` option which immediately prints the help page and exits the program.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": 6,
+    "hybrid": 7
+   }
+  },
+  {
+   "label": "click/core.py:Context.meta",
+   "query": "This is a dictionary which is shared with all the contexts that are nested.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "click/decorators.py:make_pass_decorator",
+   "query": "Given an object type this creates a decorator that will work similar to :func:`pass_obj` but instead of passing the object of the current context, it will find the innermost context of type :func:`object_type`.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 3,
+    "vector": 3,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "click/_compat.py:_is_compatible_text_stream",
+   "query": "Check if a stream's encoding and errors attributes are compatible with the desired values.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "click/_compat.py:_wrap_io_open",
+   "query": "Handles not passing ``encoding`` and ``errors`` in binary mode.",
+   "sharesNameWord": false,
+   "package": "click",
+   "ranks": {
+    "bm25": 2,
+    "vector": 3,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "click/core.py:Command.make_parser",
+   "query": "Creates the underlying option parser for this command.",
+   "sharesNameWord": true,
+   "package": "click",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sansio/app.py:App.add_template_filter",
+   "query": "Register a custom template filter.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 7,
+    "vector": 8,
+    "hybrid": 7
+   }
+  },
+  {
+   "label": "flask/sansio/app.py:App.should_ignore_error",
+   "query": "This is called to figure out if an error should be ignored or not as far as the teardown system is concerned.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "flask/app.py:Flask.handle_exception",
+   "query": "Handle an exception that did not have an error handler associated with it, or that was raised from an error handler.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 3,
+    "vector": 4,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/helpers.py:get_flashed_messages",
+   "query": "Pulls all flashed messages from the session and returns them.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sansio/scaffold.py:Scaffold.put",
+   "query": "Shortcut for :meth:`route` with ``methods=[\"PUT\"]``.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sansio/scaffold.py:Scaffold.static_folder",
+   "query": "The absolute path to the configured static folder.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sansio/app.py:App.teardown_appcontext",
+   "query": "Registers a function to be called when the application context is popped.",
+   "sharesNameWord": false,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "flask/json/tag.py:JSONTag.tag",
+   "query": "Convert the value to a valid JSON type and add the tag structure around it.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 4,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sansio/blueprints.py:Blueprint.app_url_value_preprocessor",
+   "query": "Like :meth:`url_value_preprocessor`, but for every request, not only those handled by the blueprint.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sansio/app.py:App.auto_find_instance_path",
+   "query": "Tries to locate the instance path if it was not provided to the constructor of the application class.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 4,
+    "vector": null,
+    "hybrid": 7
+   }
+  },
+  {
+   "label": "flask/sessions.py:SessionInterface.make_null_session",
+   "query": "Creates a null session which acts as a replacement object if the real session support could not be loaded due to a configuration error.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 4,
+    "vector": 8,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "flask/ctx.py:RequestContext.match_request",
+   "query": "Can be overridden by a subclass to hook into the matching of the request.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": 5,
+    "hybrid": 6
+   }
+  },
+  {
+   "label": "flask/sansio/scaffold.py:Scaffold.post",
+   "query": "Shortcut for :meth:`route` with ``methods=[\"POST\"]``.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/cli.py:_validate_key",
+   "query": "The ``--key`` option must be specified when ``--cert`` is a file.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": null,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "flask/json/provider.py:DefaultJSONProvider.response",
+   "query": "Serialize the given arguments as JSON, and return a :class:`~flask.Response` object with it.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 4,
+    "vector": 10,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "flask/templating.py:render_template",
+   "query": "Render a template by name with the given context.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/cli.py:find_best_app",
+   "query": "Given a module instance this tries to find the best possible application in the module or raises an exception.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sessions.py:SessionInterface.should_set_cookie",
+   "query": "Used by session backends to determine if a ``Set-Cookie`` header should be set for this session cookie for this response.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 3,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/helpers.py:get_template_attribute",
+   "query": "Loads a macro (or variable) a template exports.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": 8
+   }
+  },
+  {
+   "label": "flask/sansio/scaffold.py:Scaffold.before_request",
+   "query": "Register a function to run before each request.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sessions.py:SessionInterface.get_cookie_httponly",
+   "query": "Returns True if the session cookie should be httponly.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/cli.py:shell_command",
+   "query": "Run an interactive Python shell in the context of a given Flask application.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/json/tag.py:TaggedJSONSerializer.tag",
+   "query": "Convert a value to a tagged representation if necessary.",
+   "sharesNameWord": false,
+   "package": "flask",
+   "ranks": {
+    "bm25": 3,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "flask/cli.py:_called_with_wrong_args",
+   "query": "Check whether calling a function raised a ``TypeError`` because the call failed or because something in the factory raised the error.",
+   "sharesNameWord": false,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "flask/app.py:Flask.process_response",
+   "query": "Can be overridden in order to modify the response object before it's sent to the WSGI server.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": 6,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "flask/logging.py:has_level_handler",
+   "query": "Check if there is a handler in the logging chain that will handle the given logger's :meth:`effective level <~logging.Logger.getEffectiveLevel>`.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sansio/blueprints.py:Blueprint.app_context_processor",
+   "query": "Like :meth:`context_processor`, but for templates rendered by every view, not only by the blueprint.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 3,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "flask/sansio/scaffold.py:Scaffold.register_error_handler",
+   "query": "Alternative error attach function to the :meth:`errorhandler` decorator that is more straightforward to use for non decorator usage.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "flask/sessions.py:SessionInterface.get_cookie_domain",
+   "query": "The value of the ``Domain`` parameter on the session cookie.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sansio/app.py:App.make_aborter",
+   "query": "Create the object to assign to :attr:`aborter`.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "flask/sansio/blueprints.py:Blueprint.record",
+   "query": "Registers a function that is called when the blueprint is registered on the application.",
+   "sharesNameWord": false,
+   "package": "flask",
+   "ranks": {
+    "bm25": 7,
+    "vector": 8,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "flask/json/tag.py:TaggedJSONSerializer.untag",
+   "query": "Convert a tagged representation back to the original type.",
+   "sharesNameWord": false,
+   "package": "flask",
+   "ranks": {
+    "bm25": 10,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "flask/ctx.py:has_app_context",
+   "query": "Works like :func:`has_request_context` but for the application context.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": 10,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "flask/sansio/scaffold.py:Scaffold.url_defaults",
+   "query": "Callback function for URL defaults for all view functions of the application.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 3,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "flask/testing.py:FlaskClient.session_transaction",
+   "query": "When used in combination with a ``with`` statement this opens a session transaction.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sansio/blueprints.py:Blueprint.make_setup_state",
+   "query": "Creates an instance of :meth:`~flask.blueprints.BlueprintSetupState` object that is later passed to the register callback functions.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 5,
+    "vector": 3,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "flask/sansio/scaffold.py:Scaffold.route",
+   "query": "Decorate a view function to register it with the given URL rule and options.",
+   "sharesNameWord": false,
+   "package": "flask",
+   "ranks": {
+    "bm25": 10,
+    "vector": 6,
+    "hybrid": 9
+   }
+  },
+  {
+   "label": "flask/wrappers.py:Request.endpoint",
+   "query": "The endpoint that matched the request URL.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/app.py:Flask.async_to_sync",
+   "query": "Return a sync function that will run the coroutine function.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 6,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "flask/app.py:Flask.raise_routing_exception",
+   "query": "Intercept routing exceptions and possibly do something else.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 5,
+    "vector": 1,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "flask/app.py:Flask.__call__",
+   "query": "The WSGI server calls the Flask application object as the WSGI application.",
+   "sharesNameWord": false,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": 6
+   }
+  },
+  {
+   "label": "flask/sansio/app.py:App.add_template_global",
+   "query": "Register a custom template global function.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 7,
+    "vector": 9,
+    "hybrid": 8
+   }
+  },
+  {
+   "label": "flask/app.py:Flask.open_instance_resource",
+   "query": "Opens a resource from the application's instance folder (:attr:`instance_path`).",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sansio/scaffold.py:Scaffold.static_url_path",
+   "query": "The URL prefix that the static route will be accessible from.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 5,
+    "vector": 6,
+    "hybrid": 6
+   }
+  },
+  {
+   "label": "flask/logging.py:create_logger",
+   "query": "Get the Flask app's logger and configure it if needed.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 4,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "flask/helpers.py:make_response",
+   "query": "Sometimes it is necessary to set additional headers in a view.",
+   "sharesNameWord": false,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "flask/logging.py:wsgi_errors_stream",
+   "query": "Find the most appropriate error stream for the application.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 6,
+    "vector": 7,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "flask/app.py:Flask.make_response",
+   "query": "Convert the return value from a view function to an instance of :attr:`response_class`.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "flask/ctx.py:_AppCtxGlobals.setdefault",
+   "query": "Get the value of an attribute if it is present, otherwise set and return a default value.",
+   "sharesNameWord": false,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "flask/sansio/blueprints.py:Blueprint.before_app_request",
+   "query": "Like :meth:`before_request`, but before every request, not only those handled by the blueprint.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 3,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "flask/sessions.py:_lazy_sha1",
+   "query": "Don't access ``hashlib.sha1`` until runtime.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/cli.py:ScriptInfo.load_app",
+   "query": "Loads the Flask app (if not yet loaded) and returns it.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 4,
+    "vector": 4,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "flask/cli.py:AppGroup.command",
+   "query": "This works exactly like the method of the same name on a regular :class:`click.Group` but it wraps callbacks in :func:`with_appcontext` unless it's disabled by passing ``with_appcontext=False``.",
+   "sharesNameWord": false,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sansio/scaffold.py:Scaffold.add_url_rule",
+   "query": "Register a rule for routing incoming requests and building URLs.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "flask/sessions.py:SessionInterface.get_cookie_name",
+   "query": "The name of the session cookie.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sansio/scaffold.py:Scaffold.errorhandler",
+   "query": "Register a function to handle errors by code or exception class.",
+   "sharesNameWord": false,
+   "package": "flask",
+   "ranks": {
+    "bm25": 10,
+    "vector": 2,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "flask/helpers.py:get_root_path",
+   "query": "Find the root path of a package, or the path that contains a module.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 4,
+    "vector": 2,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "flask/debughelpers.py:attach_enctype_error_multidict",
+   "query": "Patch ``request.files.__getitem__`` to raise a descriptive error about ``enctype=multipart/form-data``.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "flask/app.py:Flask.full_dispatch_request",
+   "query": "Dispatches the request and on top of that performs request pre and postprocessing as well as HTTP exception catching and error handling.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": 1,
+    "hybrid": 8
+   }
+  },
+  {
+   "label": "flask/wrappers.py:Request.blueprint",
+   "query": "The registered name of the current blueprint.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "flask/config.py:Config.from_prefixed_env",
+   "query": "Load any environment variables that start with ``FLASK_``, dropping the prefix from the env key for the config key.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sansio/blueprints.py:Blueprint.record_once",
+   "query": "Works like :meth:`record` but wraps the function in another function that will ensure the function is only called once.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/helpers.py:flash",
+   "query": "Flashes a message to the next request.",
+   "sharesNameWord": false,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 7,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "flask/wrappers.py:Request.max_content_length",
+   "query": "Read-only view of the ``MAX_CONTENT_LENGTH`` config key.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/app.py:Flask.make_default_options_response",
+   "query": "This method is called to create the default ``OPTIONS`` response.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/cli.py:routes_command",
+   "query": "Show all registered routes with endpoints and methods.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/json/provider.py:DefaultJSONProvider.dumps",
+   "query": "Serialize data as JSON to a string.",
+   "sharesNameWord": false,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "flask/sessions.py:SessionInterface.get_cookie_secure",
+   "query": "Returns True if the cookie should be secure.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 9,
+    "vector": 1,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "flask/sansio/scaffold.py:_find_package_path",
+   "query": "Find the path that contains the package or module.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "flask/sansio/scaffold.py:Scaffold.after_request",
+   "query": "Register a function to run after each request to this object.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 3,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "flask/sansio/app.py:App.handle_url_build_error",
+   "query": "Called by :meth:`.url_for` if a :exc:`~werkzeug.routing.BuildError` was raised.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/config.py:Config.from_object",
+   "query": "Updates the values from the given object.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 3,
+    "vector": null,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "flask/sansio/blueprints.py:Blueprint.teardown_app_request",
+   "query": "Like :meth:`teardown_request`, but after every request, not only those handled by the blueprint.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 3,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "flask/cli.py:find_app_by_string",
+   "query": "Check if the given string is a variable name or a function.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 3,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "flask/testing.py:FlaskCliRunner.invoke",
+   "query": "Invokes a CLI command in an isolated environment.",
+   "sharesNameWord": false,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "flask/sansio/app.py:App._find_error_handler",
+   "query": "Return a registered error handler for an exception in this order: blueprint handler for a specific code, app handler for a specific code, blueprint handler for an exception class, app handler for an exception class, or ``None`` if a suitable handler is not found.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/json/tag.py:JSONTag.to_json",
+   "query": "Convert the Python object to an object that is a valid JSON type.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "flask/cli.py:run_command",
+   "query": "Run a local development server.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 3,
+    "vector": null,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "flask/ctx.py:RequestContext.pop",
+   "query": "Pops the request context and unbinds it by doing that.",
+   "sharesNameWord": false,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "flask/sansio/scaffold.py:Scaffold.patch",
+   "query": "Shortcut for :meth:`route` with ``methods=[\"PATCH\"]``.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/json/tag.py:JSONTag.to_python",
+   "query": "Convert the JSON representation back to the correct type.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "flask/ctx.py:after_this_request",
+   "query": "Executes a function after this request.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sansio/blueprints.py:Blueprint.register",
+   "query": "Called by :meth:`Flask.register_blueprint` to register all views and callbacks registered on the blueprint with the application.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 8,
+    "vector": null,
+    "hybrid": 8
+   }
+  },
+  {
+   "label": "flask/json/tag.py:JSONTag.__init__",
+   "query": "Create a tagger for the given serializer.",
+   "sharesNameWord": false,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sansio/blueprints.py:Blueprint.app_url_defaults",
+   "query": "Like :meth:`url_defaults`, but for every request, not only those handled by the blueprint.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 6,
+    "vector": 1,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "flask/sansio/app.py:App.inject_url_defaults",
+   "query": "Injects the URL defaults for the given endpoint directly into the values dictionary passed.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sansio/scaffold.py:Scaffold.endpoint",
+   "query": "Decorate a view function to register it for the given endpoint.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 5,
+    "vector": 2,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "flask/sessions.py:SessionInterface.open_session",
+   "query": "This is called at the beginning of each request, after pushing the request context, before matching the URL.",
+   "sharesNameWord": false,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "flask/sansio/app.py:App.make_config",
+   "query": "Used to create the config attribute by the Flask constructor.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "flask/app.py:Flask.update_template_context",
+   "query": "Update the template context with some commonly used variables.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/json/tag.py:TaggedJSONSerializer.register",
+   "query": "Register a new tag with this serializer.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/sessions.py:SessionInterface.is_null_session",
+   "query": "Checks if a given object is a null session.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/cli.py:load_dotenv",
+   "query": "Load \"dotenv\" files in order of precedence to set environment variables.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 4,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/helpers.py:get_load_dotenv",
+   "query": "Get whether the user has disabled loading default dotenv files by setting :envvar:`FLASK_SKIP_DOTENV`.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "flask/app.py:Flask.test_cli_runner",
+   "query": "Create a CLI runner for testing CLI commands.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 3,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "flask/sansio/app.py:App.iter_blueprints",
+   "query": "Iterates over all blueprints by the order they were registered.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": 4,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "flask/sansio/scaffold.py:Scaffold.get",
+   "query": "Shortcut for :meth:`route` with ``methods=[\"GET\"]``.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 10,
+    "vector": 3,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "flask/app.py:Flask.do_teardown_request",
+   "query": "Called after the request is dispatched and the response is returned, right before the request context is popped.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "flask/sansio/app.py:App.name",
+   "query": "The name of the application.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "flask/sansio/blueprints.py:Blueprint.add_url_rule",
+   "query": "Register a URL rule with the blueprint.",
+   "sharesNameWord": true,
+   "package": "flask",
+   "ranks": {
+    "bm25": 3,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_models.py:Cookies.extract_cookies",
+   "query": "Loads any cookies based on the response `Set-Cookie` headers.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 6,
+    "vector": 8,
+    "hybrid": 6
+   }
+  },
+  {
+   "label": "httpx/_utils.py:normalize_header_value",
+   "query": "Coerce str/bytes into a strictly byte-wise HTTP header value.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 3,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_models.py:Cookies.delete",
+   "query": "Delete a cookie by name.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_client.py:BaseClient.base_url",
+   "query": "Base URL to use when sending requests with relative URLs.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 8,
+    "vector": 5,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "httpx/_models.py:Headers.__getitem__",
+   "query": "Return a single header value.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 6,
+    "vector": 7,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "httpx/_urlparse.py:percent_encoded",
+   "query": "Use percent-encoding to quote a string.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 3,
+    "vector": 3,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "httpx/_types.py:SyncByteStream.close",
+   "query": "Subclasses can override this method to release any network resources after a request/response cycle is complete.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_models.py:Cookies.set",
+   "query": "Set a cookie value by name.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 6,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "httpx/_models.py:Response.charset_encoding",
+   "query": "Return the encoding, as specified by the Content-Type header.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_transports/base.py:BaseTransport.handle_request",
+   "query": "Send a single HTTP request and return a response.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_models.py:Response.is_error",
+   "query": "A property which is `True` for 4xx and 5xx status codes, `False` otherwise.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 5,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.raw_host",
+   "query": "The raw bytes representation of the URL host.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_main.py:main",
+   "query": "An HTTP command line client.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_urlparse.py:normalize_path",
+   "query": "Drop \".\" and \"..\" segments from a URL path.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": 6,
+    "hybrid": 8
+   }
+  },
+  {
+   "label": "httpx/_client.py:BaseClient._redirect_headers",
+   "query": "Return the headers that should be used for the redirect request.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_models.py:Response.request",
+   "query": "Returns the request instance associated to the current response.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_urls.py:QueryParams.add",
+   "query": "Return a new QueryParams instance, setting or appending the value of a key.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 3,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_client.py:BaseClient._merge_headers",
+   "query": "Merge a headers argument together with any headers on the client, to create the headers used for the outgoing request.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.params",
+   "query": "The URL query parameters, neatly parsed and packaged into an immutable multidict representation.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 7,
+    "vector": 4,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "httpx/_models.py:Headers.get_list",
+   "query": "Return a list of all header values for a given key.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.scheme",
+   "query": "The URL scheme, such as \"http\", \"https\".",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": 2,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.path",
+   "query": "The URL path as a string.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 3,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_client.py:BaseClient._redirect_stream",
+   "query": "Return the body that should be used for the redirect request.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 5,
+    "vector": 1,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "httpx/_models.py:Response._get_content_decoder",
+   "query": "Returns a decoder instance which can be used to decode the raw byte content, depending on the Content-Encoding used in the response.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 8,
+    "vector": null,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "httpx/_urls.py:QueryParams.get",
+   "query": "Get a value from the query param for a given key.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_client.py:BaseClient.build_request",
+   "query": "Build and return a request instance.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 7,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_models.py:Response.is_redirect",
+   "query": "A property which is `True` for 3xx status codes, `False` otherwise.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 4,
+    "vector": 6,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "httpx/_status_codes.py:codes.is_error",
+   "query": "Returns `True` for 4xx or 5xx status codes, `False` otherwise.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 7,
+    "vector": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.username",
+   "query": "The URL username as a string, with URL decoding applied.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.raw",
+   "query": "Provides the (scheme, host, port, target) for the outgoing request.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": 6
+   }
+  },
+  {
+   "label": "httpx/_utils.py:normalize_header_key",
+   "query": "Coerce str/bytes into a strictly byte-wise HTTP header key.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_status_codes.py:codes.is_informational",
+   "query": "Returns `True` for 1xx status codes, `False` otherwise.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 4,
+    "vector": null,
+    "hybrid": 9
+   }
+  },
+  {
+   "label": "httpx/_models.py:Response.is_informational",
+   "query": "A property which is `True` for 1xx status codes, `False` otherwise.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 2,
+    "vector": null,
+    "hybrid": 6
+   }
+  },
+  {
+   "label": "httpx/_exceptions.py:request_context",
+   "query": "A context manager that can be used to attach the given request context to any `RequestError` exceptions that are raised within the block.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 4,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.userinfo",
+   "query": "The URL userinfo as a raw bytestring.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_utils.py:peek_filelike_length",
+   "query": "Given a file-like stream object, return its length in number of bytes without reading it into memory.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_status_codes.py:codes.is_success",
+   "query": "Returns `True` for 2xx status codes, `False` otherwise.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 5,
+    "vector": 8,
+    "hybrid": 7
+   }
+  },
+  {
+   "label": "httpx/_urlparse.py:quote",
+   "query": "Use percent-encoding to quote a string, omitting existing '%xx' escape sequences.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_utils.py:same_origin",
+   "query": "Return 'True' if the given URLs share the same origin.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_client.py:BaseClient.cookies",
+   "query": "Cookie values to include when sending requests.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_auth.py:Auth.async_auth_flow",
+   "query": "Execute the authentication flow asynchronously.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 3,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_client.py:BaseClient._merge_cookies",
+   "query": "Merge a cookies argument together with any cookies on the client, to create the cookies used for the outgoing request.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_utils.py:is_known_encoding",
+   "query": "Return `True` if `encoding` is a known codec.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_auth.py:Auth.sync_auth_flow",
+   "query": "Execute the authentication flow synchronously.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.is_absolute_url",
+   "query": "Return `True` for absolute URLs such as 'http://example.com/path', and `False` for relative URLs such as '/path'.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 3,
+    "vector": 6,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "httpx/_models.py:Headers.multi_items",
+   "query": "Return a list of `(key, value)` pairs of headers.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 4,
+    "vector": 10,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "httpx/_models.py:Cookies.get",
+   "query": "Get a cookie by name.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 3,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.port",
+   "query": "The URL port as an integer.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 3,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_config.py:SSLConfig._create_default_ssl_context",
+   "query": "Creates the default SSLContext object that's used for both verified and unverified connections.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 6,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_client.py:BaseClient._redirect_method",
+   "query": "When being redirected we may want to change the method of the request based on certain specs or browser behavior.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 9,
+    "vector": 1,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "httpx/_models.py:Response.has_redirect_location",
+   "query": "Returns True for 3xx responses with a properly formed URL redirection, `False` otherwise.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": 8,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_config.py:SSLConfig.load_ssl_context_verify",
+   "query": "Return an SSL context for verified connections.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 5,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.netloc",
+   "query": "Either `<host>` or `<host>:<port>` as bytes.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_client.py:BaseClient.auth",
+   "query": "Authentication class used when none is passed at the request-level.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.copy_with",
+   "query": "Copy this URL, returning a new URL with some components altered.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_urls.py:QueryParams.set",
+   "query": "Return a new QueryParams instance, setting the value of a key.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_client.py:BaseClient._build_redirect_request",
+   "query": "Given a request and a redirect response, return a new request that should be used to effect the redirect.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_status_codes.py:codes.is_redirect",
+   "query": "Returns `True` for 3xx status codes, `False` otherwise.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 6,
+    "vector": 5,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.fragment",
+   "query": "The URL fragments, as used in HTML anchors.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": 1,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_models.py:Headers.__setitem__",
+   "query": "Set the header `key` to `value`, removing any duplicate entries.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 10,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "httpx/_models.py:Headers.encoding",
+   "query": "Header encoding is mandated as ascii, but we allow fallbacks to utf-8 or iso-8859-1.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_utils.py:is_https_redirect",
+   "query": "Return 'True' if 'location' is a HTTPS upgrade of 'url'",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_multipart.py:MultipartStream.get_content_length",
+   "query": "Return the length of the multipart encoded content, or `None` if any of the files have a length that cannot be determined upfront.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_status_codes.py:codes.is_server_error",
+   "query": "Returns `True` for 5xx status codes, `False` otherwise.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 9,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_urls.py:QueryParams.keys",
+   "query": "Return all the keys in the query params.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.query",
+   "query": "The URL query string, as raw bytes, excluding the leading b\"?\".",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": 5,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "httpx/_client.py:BaseClient.headers",
+   "query": "HTTP headers to include when sending requests.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_config.py:SSLConfig.load_ssl_context_no_verify",
+   "query": "Return an SSL context for unverified connections.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 3,
+    "vector": 3,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "httpx/_models.py:Response.elapsed",
+   "query": "Returns the time taken for the complete request/response cycle to complete.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.is_relative_url",
+   "query": "Return `False` for absolute URLs such as 'http://example.com/path', and `True` for relative URLs such as '/path'.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 4,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_urlparse.py:urlencode",
+   "query": "We can use a much simpler version of the stdlib urlencode here because we don't need to handle a bunch of different typing cases, such as bytes vs str.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 8,
+    "vector": 8,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_utils.py:primitive_value_to_str",
+   "query": "Coerce a primitive data type into a string value.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 3,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_status_codes.py:codes.is_client_error",
+   "query": "Returns `True` for 4xx status codes, `False` otherwise.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 8,
+    "vector": null,
+    "hybrid": 10
+   }
+  },
+  {
+   "label": "httpx/_client.py:BaseClient._merge_queryparams",
+   "query": "Merge a queryparams argument together with any queryparams on the client, to create the queryparams used for the outgoing request.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_models.py:Response.url",
+   "query": "Returns the URL for which the request was made.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 7,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.password",
+   "query": "The URL password as a string, with URL decoding applied.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_auth.py:DigestAuth._parse_challenge",
+   "query": "Returns a challenge from a Digest WWW-Authenticate header.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_utils.py:format_form_param",
+   "query": "Encode a name/value pair within a multipart form.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_decoders.py:MultiDecoder.__init__",
+   "query": "'children' should be a sequence of decoders in the order in which each was applied.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_urls.py:QueryParams.values",
+   "query": "Return all the values in the query params.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_client.py:BaseClient._merge_url",
+   "query": "Merge a URL argument together with any 'base_url' on the client, to create the URL used for the outgoing request.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 3,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.raw_path",
+   "query": "The complete URL path and query string as raw bytes.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_urls.py:QueryParams.remove",
+   "query": "Return a new QueryParams instance, removing the value of a key.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 4,
+    "vector": 1,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "httpx/_models.py:Response.links",
+   "query": "Returns the parsed header links of the response, if any",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_models.py:Response.is_server_error",
+   "query": "A property which is `True` for 5xx status codes, `False` otherwise.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 7,
+    "vector": 7,
+    "hybrid": 9
+   }
+  },
+  {
+   "label": "httpx/_urls.py:QueryParams.__str__",
+   "query": "Note that we use '%20' encoding for spaces, and treat '/' as a safe character.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_config.py:SSLConfig._load_client_certs",
+   "query": "Loads client certificates into our SSLContext object",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 5,
+    "vector": 3,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.raw_scheme",
+   "query": "The raw bytes representation of the URL scheme, such as b\"http\", b\"https\".",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_client.py:BaseClient.params",
+   "query": "Query parameters to include in the URL when sending requests.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": 10,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_utils.py:URLPattern.priority",
+   "query": "The priority allows URLPattern instances to be sortable, so that we can match from most specific to least specific.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 3,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "httpx/_models.py:Headers.items",
+   "query": "Return `(key, value)` items of headers.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_client.py:BaseClient._redirect_url",
+   "query": "Return the URL for the redirect to follow.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 5,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.host",
+   "query": "The URL host as a string.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_urls.py:QueryParams.merge",
+   "query": "Return a new QueryParams instance, updated with.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 3,
+    "vector": 3,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "httpx/_urls.py:QueryParams.get_list",
+   "query": "Get all values from the query param for a given key.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_urls.py:URL.join",
+   "query": "Return an absolute URL, using this URL as the base.",
+   "sharesNameWord": false,
+   "package": "httpx",
+   "ranks": {
+    "bm25": null,
+    "vector": 6,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "httpx/_urlparse.py:validate_path",
+   "query": "Path validation rules that depend on if the URL contains a scheme or authority component.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_models.py:Headers.raw",
+   "query": "Returns a list of the raw header items, as byte pairs.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "httpx/_models.py:Response.is_success",
+   "query": "A property which is `True` for 2xx status codes, `False` otherwise.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 3,
+    "vector": 5,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "httpx/_models.py:Response.raise_for_status",
+   "query": "Raise the `HTTPStatusError` if one occurred.",
+   "sharesNameWord": true,
+   "package": "httpx",
+   "ranks": {
+    "bm25": 3,
+    "vector": 3,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "networkx/classes/function.py:density",
+   "query": "Returns the density of a graph.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 4,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "networkx/convert_matrix.py:_csc_gen_triples",
+   "query": "Converts a SciPy sparse array in **Compressed Sparse Column** format to an iterable of weighted edge triples.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "networkx/algorithms/bipartite/matching.py:_connected_by_alternating_paths",
+   "query": "Returns the set of vertices that are connected to one of the target vertices by an alternating path in `G` or are themselves a target.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "networkx/algorithms/operators/product.py:tensor_product",
+   "query": "Returns the tensor product of G and H.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/generators/small.py:octahedral_graph",
+   "query": "Returns the Platonic Octahedral graph.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/generators/joint_degree_seq.py:is_valid_joint_degree",
+   "query": "Checks whether the given joint degree dictionary is realizable.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/classes/graph.py:Graph.edges",
+   "query": "An EdgeView of the Graph as G.edges or G.edges().",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/similarity.py:graph_edit_distance",
+   "query": "Returns GED (graph edit distance) between graphs G1 and G2.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 2,
+    "vector": null,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "networkx/generators/geometric.py:geometric_soft_configuration_graph",
+   "query": "Returns a random graph from the geometric soft configuration model.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/tree/mst.py:boruvka_mst_edges.best_edge",
+   "query": "Returns the optimum (minimum or maximum) edge on the edge boundary of the given set of nodes.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/utils/backends.py:_dispatchable.__call__",
+   "query": "Returns the result of the original function, or the backend function if the backend is specified and that backend implements `func`.",
+   "sharesNameWord": false,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 8,
+    "vector": 3,
+    "hybrid": 6
+   }
+  },
+  {
+   "label": "networkx/algorithms/isomorphism/ismags.py:ISMAGS._refine_node_partitions",
+   "query": "Given a partition of nodes in graph, make the partitions smaller such that all nodes in a partition have 1) the same color, and 2) the same number of edges to specific other partitions.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/generators/random_graphs.py:random_lobster",
+   "query": "Returns a random lobster graph.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": null,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "networkx/algorithms/connectivity/edge_kcomponents.py:_high_degree_components",
+   "query": "Helper for filtering components that can't be k-edge-connected.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 2,
+    "vector": null,
+    "hybrid": 6
+   }
+  },
+  {
+   "label": "networkx/algorithms/shortest_paths/astar.py:astar_path_length",
+   "query": "Returns the length of the shortest path between source and target using the A* (\"A-star\") algorithm.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 8,
+    "vector": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "networkx/algorithms/connectivity/edge_kcomponents.py:general_k_edge_subgraphs",
+   "query": "General algorithm to find all maximal k-edge-connected subgraphs in `G`.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/coloring/greedy_coloring.py:greedy_color",
+   "query": "Color a graph using various strategies of greedy graph coloring.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/minors/contraction.py:_quotient_graph",
+   "query": "Construct the quotient graph assuming input has been checked",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 9,
+    "vector": 5,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "networkx/linalg/attrmatrix.py:_edge_value",
+   "query": "Returns a function that returns a value from G[u][v].",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": null,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "networkx/utils/mapped_queue.py:MappedQueue._siftup",
+   "query": "Move smaller child up until hitting a leaf.",
+   "sharesNameWord": false,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/core.py:k_truss",
+   "query": "Returns the k-truss of `G`.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/simple_paths.py:_bidirectional_shortest_path",
+   "query": "Returns the shortest path between source and target ignoring nodes and edges in the containers ignore_nodes and ignore_edges.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/community/divisive.py:edge_current_flow_betweenness_partition",
+   "query": "Partition created by removing the highest edge current flow betweenness edge.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "networkx/algorithms/chordal.py:_find_missing_edge",
+   "query": "Given a non-complete graph G, returns a missing edge.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 10,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "networkx/algorithms/threshold.py:shortest_path_length",
+   "query": "Return the shortest path length from indicated node to every other node for the threshold graph with the given creation sequence.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/generators/expanders.py:is_regular_expander",
+   "query": "Determines whether the graph G is a regular expander.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 4,
+    "vector": 5,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "networkx/readwrite/graphml.py:GraphMLWriter.add_data",
+   "query": "Make a data element for an edge or a node.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "networkx/algorithms/community/label_propagation.py:fast_label_propagation_communities",
+   "query": "Returns communities in `G` as detected by fast label propagation.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/tree/branchings.py:ArborescenceIterator.__iter__",
+   "query": "Returns ------- ArborescenceIterator The iterator object for this graph",
+   "sharesNameWord": false,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 7,
+    "vector": null,
+    "hybrid": 9
+   }
+  },
+  {
+   "label": "networkx/drawing/nx_pydot.py:from_pydot",
+   "query": "Returns a NetworkX graph from a Pydot graph.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 2,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "networkx/algorithms/structuralholes.py:effective_size",
+   "query": "Returns the effective size of all nodes in the graph ``G``.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/utils/random_sequence.py:discrete_sequence",
+   "query": "Return sample sequence of length n from a given discrete distribution or discrete cumulative distribution.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/graph_hashing.py:_neighborhood_aggregate",
+   "query": "Compute new labels for given node by aggregating the labels of each node's neighbors.",
+   "sharesNameWord": false,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 10,
+    "vector": 1,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "networkx/readwrite/gml.py:write_gml",
+   "query": "Write a graph `G` in GML format to the file or file handle `path`.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/drawing/nx_pylab.py:apply_alpha",
+   "query": "Apply an alpha (or list of alphas) to the colors provided.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/generators/trees.py:_select_jd_trees",
+   "query": "Returns a pair $(j,d)$ with a specific probability",
+   "sharesNameWord": false,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 3,
+    "vector": null,
+    "hybrid": 9
+   }
+  },
+  {
+   "label": "networkx/algorithms/operators/product.py:strong_product",
+   "query": "Returns the strong product of G and H.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/centrality/katz.py:katz_centrality_numpy",
+   "query": "Compute the Katz centrality for the graph G.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/readwrite/gml.py:escape",
+   "query": "Use XML character references to escape characters.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 2,
+    "vector": null,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "networkx/algorithms/approximation/traveling_salesman.py:christofides",
+   "query": "Approximate a solution of the traveling salesman problem",
+   "sharesNameWord": false,
+   "package": "networkx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "networkx/algorithms/coloring/greedy_coloring.py:strategy_connected_sequential_dfs",
+   "query": "Returns an iterable over nodes in ``G`` in the order given by a depth-first traversal.",
+   "sharesNameWord": false,
+   "package": "networkx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "networkx/classes/function.py:selfloop_edges",
+   "query": "Returns an iterator over selfloop edges.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/approximation/clique.py:large_clique_size",
+   "query": "Find the size of a large clique in a graph.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/utils/random_sequence.py:weighted_choice",
+   "query": "Returns a single element from a weighted sample.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "networkx/generators/line.py:_triangles",
+   "query": "Return list of all triangles containing edge e",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/threshold.py:swap_d",
+   "query": "Perform a \"swap\" operation on a threshold sequence.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "networkx/algorithms/link_prediction.py:within_inter_cluster",
+   "query": "Compute the ratio of within- and inter-cluster common neighbors of all node pairs in ebunch.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/threshold.py:find_alternating_4_cycle",
+   "query": "Returns False if there aren't any alternating 4 cycles.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/centrality/laplacian.py:laplacian_centrality",
+   "query": "Compute the Laplacian centrality for nodes in the graph `G`.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "networkx/algorithms/flow/mincost.py:min_cost_flow",
+   "query": "Returns a minimum cost flow satisfying all demands in digraph G.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": null,
+    "vector": 5,
+    "hybrid": 7
+   }
+  },
+  {
+   "label": "networkx/readwrite/leda.py:read_leda",
+   "query": "Read graph in LEDA format from path.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/isomorphism/ismags.py:ISMAGS._couple_nodes",
+   "query": "Generate new partitions from top and bottom_partitions where t_node is coupled to b_node.",
+   "sharesNameWord": false,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/isomorphism/vf2pp.py:_update_Tinout",
+   "query": "Updates the Ti/Ti_out (i=1,2) when a new node pair u-v is added to the mapping.",
+   "sharesNameWord": false,
+   "package": "networkx",
+   "ranks": {
+    "bm25": null,
+    "vector": 1,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "networkx/algorithms/connectivity/stoerwagner.py:stoer_wagner",
+   "query": "Returns the weighted minimum edge cut using the Stoer-Wagner algorithm.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/readwrite/adjlist.py:read_adjlist",
+   "query": "Read graph in adjacency list format from path.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": null,
+    "vector": 6,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "networkx/generators/classic.py:circulant_graph",
+   "query": "Returns the circulant graph $Ci_n(x_1, x_2, ..., x_m)$ with $n$ nodes.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 4,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/coloring/greedy_coloring.py:strategy_random_sequential",
+   "query": "Returns a random permutation of the nodes of ``G`` as a list.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": null,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "networkx/algorithms/clique.py:MaxWeightClique.find_branching_nodes",
+   "query": "Find a set of nodes to branch on.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/swap.py:directed_edge_swap",
+   "query": "Swap three edges in a directed graph while keeping the node degrees fixed.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": null,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "networkx/generators/small.py:cubical_graph",
+   "query": "Returns the 3-regular Platonic Cubical Graph",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/generators/lattice.py:grid_graph",
+   "query": "Returns the *n*-dimensional grid graph.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 7,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "networkx/algorithms/community/quality.py:intra_community_edges",
+   "query": "Returns the number of intra-community edges for a partition of `G`.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/shortest_paths/weighted.py:goldberg_radzik.relax",
+   "query": "Relax out-edges of relabeled nodes.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/readwrite/gml.py:parse_gml_lines",
+   "query": "Parse GML `lines` into a graph.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "networkx/algorithms/shortest_paths/weighted.py:_weight_function",
+   "query": "Returns a function that returns the weight of an edge.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/connectivity/disjoint_paths.py:edge_disjoint_paths",
+   "query": "Returns the edges disjoint paths between source and target.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/readwrite/gexf.py:read_gexf",
+   "query": "Read graph in GEXF format from path.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "networkx/algorithms/threshold.py:random_threshold_sequence",
+   "query": "Create a random threshold sequence of size n.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/linalg/spectrum.py:adjacency_spectrum",
+   "query": "Returns eigenvalues of the adjacency matrix of G.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 9,
+    "vector": 4,
+    "hybrid": 6
+   }
+  },
+  {
+   "label": "networkx/algorithms/flow/shortestaugmentingpath.py:shortest_augmenting_path",
+   "query": "Find a maximum single-commodity flow using the shortest augmenting path algorithm.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/utils/misc.py:dict_to_numpy_array",
+   "query": "Convert a dictionary of dictionaries to a numpy array with optional mapping.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 5,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/readwrite/gexf.py:generate_gexf",
+   "query": "Generate lines of GEXF format representation of G.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/utils/decorators.py:not_implemented_for",
+   "query": "Decorator to mark algorithms as not implemented",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "networkx/algorithms/shortest_paths/unweighted.py:single_target_shortest_path_length",
+   "query": "Compute the shortest path lengths to target from all reachable nodes.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": null,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "networkx/generators/classic.py:kneser_graph",
+   "query": "Returns the Kneser Graph with parameters `n` and `k`.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 6,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/coloring/greedy_coloring.py:strategy_smallest_last",
+   "query": "Returns a deque of the nodes of ``G``, \"smallest\" last.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 4,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "networkx/utils/heaps.py:MinHeap.__len__",
+   "query": "Returns the number of key-value pairs in the heap.",
+   "sharesNameWord": false,
+   "package": "networkx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "networkx/algorithms/structuralholes.py:local_constraint",
+   "query": "Returns the local constraint on the node ``u`` with respect to the node ``v`` in the graph ``G``.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 10,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "networkx/readwrite/sparse6.py:from_sparse6_bytes",
+   "query": "Read an undirected graph in sparse6 format from string.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 2,
+    "vector": 5,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "networkx/algorithms/link_prediction.py:common_neighbor_centrality",
+   "query": "Return the CCPA score for each pair of nodes.",
+   "sharesNameWord": false,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": null,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "networkx/algorithms/shortest_paths/unweighted.py:all_pairs_shortest_path",
+   "query": "Compute shortest paths between all nodes.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": null,
+    "vector": 7,
+    "hybrid": 8
+   }
+  },
+  {
+   "label": "networkx/algorithms/euler.py:has_eulerian_path",
+   "query": "Return True iff `G` has an Eulerian path.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/flow/maxflow.py:maximum_flow_value",
+   "query": "Find the value of maximum single-commodity flow.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/flow/dinitz_alg.py:dinitz_impl.depth_first_search",
+   "query": "Build a path using DFS starting from the sink",
+   "sharesNameWord": false,
+   "package": "networkx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "networkx/algorithms/bipartite/cluster.py:robins_alexander_clustering",
+   "query": "Compute the bipartite clustering of G.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 7,
+    "vector": 9,
+    "hybrid": 7
+   }
+  },
+  {
+   "label": "networkx/utils/union_find.py:UnionFind.__init__",
+   "query": "Create a new empty union-find structure.",
+   "sharesNameWord": false,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 7,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "networkx/algorithms/operators/product.py:lexicographic_product",
+   "query": "Returns the lexicographic product of G and H.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/generators/geometric.py:thresholded_random_geometric_graph",
+   "query": "Returns a thresholded random geometric graph in the unit cube.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/centrality/trophic.py:trophic_incoherence_parameter",
+   "query": "Compute the trophic incoherence parameter of a graph.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/coloring/equitable_coloring.py:procedure_P",
+   "query": "Procedure P as described in the paper.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": null,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/connectivity/edge_augmentation.py:_unpack_available_edges",
+   "query": "Helper to separate avail into edges and corresponding weights",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 3,
+    "vector": null,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "networkx/algorithms/cuts.py:normalized_cut_size",
+   "query": "Returns the normalized size of the cut between two sets of nodes.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/bipartite/generators.py:gnmk_random_graph",
+   "query": "Returns a random bipartite graph G_{n,m,k}.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "networkx/linalg/spectrum.py:modularity_spectrum",
+   "query": "Returns eigenvalues of the modularity matrix of G.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/classes/function.py:to_directed",
+   "query": "Returns a directed view of the graph `graph`.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 3,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/generators/trees.py:_num_trees",
+   "query": "Returns the number of unlabeled trees with `n` nodes.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "networkx/algorithms/planarity.py:PlanarEmbedding.traverse_face",
+   "query": "Returns nodes on the face that belong to the half-edge (v, w).",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 3,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "networkx/generators/trees.py:_random_unlabeled_rooted_tree",
+   "query": "Returns an unlabeled rooted tree with `n` nodes.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "networkx/algorithms/isomorphism/vf2pp.py:_initialize_parameters",
+   "query": "Initializes all the necessary parameters for VF2++",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 9,
+    "vector": 1,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "networkx/algorithms/isomorphism/ismags.py:ISMAGS.analyze_symmetry",
+   "query": "Find a minimal set of permutations and corresponding co-sets that describe the symmetry of `graph`, given the node and edge equalities given by `node_partitions` and `edge_colors`, respectively.",
+   "sharesNameWord": true,
+   "package": "networkx",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/utils.py:is_valid_cidr",
+   "query": "Very simple check of the cidr format in no_proxy variable.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 6,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/help.py:info",
+   "query": "Generate information for a bug report.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/utils.py:parse_list_header",
+   "query": "Parse lists as described by RFC 2068 Section 2.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 3,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "requests/utils.py:resolve_proxies",
+   "query": "This method takes proxy information from a request and configuration input to resolve a mapping of target proxies.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/models.py:RequestEncodingMixin._encode_params",
+   "query": "Encode parameters in a piece of data.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/adapters.py:HTTPAdapter.build_connection_pool_key_attributes",
+   "query": "Build the PoolKey attributes used by urllib3 to return a connection.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/cookies.py:RequestsCookieJar.get_dict",
+   "query": "Takes as an argument an optional domain and path and returns a plain old Python dict of name-value pairs of cookies that meet the requirements.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/models.py:Response.ok",
+   "query": "Returns True if :attr:`status_code` is less than 400, False if not.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": 5,
+    "vector": 3,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "requests/models.py:PreparedRequest.prepare_auth",
+   "query": "Prepares the given HTTP auth data.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": 2,
+    "hybrid": 8
+   }
+  },
+  {
+   "label": "requests/hooks.py:dispatch_hook",
+   "query": "Dispatches a hook dictionary on a given piece of data.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/utils.py:get_encodings_from_content",
+   "query": "Returns encodings from given content string.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 5,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "requests/utils.py:address_in_network",
+   "query": "This function allows you to check if an IP belongs to a network subnet",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/cookies.py:RequestsCookieJar._find",
+   "query": "Requests uses this method internally to get cookie values.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/models.py:PreparedRequest.prepare_content_length",
+   "query": "Prepare Content-Length header based on request method and body",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/exceptions.py:RequestException.__init__",
+   "query": "Initialize RequestException with `request` and `response` objects.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 3,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "requests/models.py:Response.json",
+   "query": "Returns the json-encoded content of a response, if any.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 9,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "requests/cookies.py:RequestsCookieJar.values",
+   "query": "Dict-like values() that returns a list of values of cookies from the jar.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/models.py:Response.__iter__",
+   "query": "Allows you to use a response as an iterator.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": 3,
+    "hybrid": 7
+   }
+  },
+  {
+   "label": "requests/cookies.py:MockRequest.add_header",
+   "query": "cookiejar has no legitimate use for this method; add it back if you find one.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/cookies.py:RequestsCookieJar.__delitem__",
+   "query": "Deletes a cookie given a name.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": 4,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "requests/utils.py:get_encoding_from_headers",
+   "query": "Returns encodings from given HTTP Header Dict.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": 3,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/utils.py:atomic_open",
+   "query": "Write a file to the disk in an atomic fashion",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "requests/api.py:request",
+   "query": "Constructs and sends a :class:`Request <Request>`.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/sessions.py:merge_hooks",
+   "query": "Properly merges both requests and session hooks.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/cookies.py:RequestsCookieJar.multiple_domains",
+   "query": "Returns True if there are multiple domains in the jar.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/models.py:Response.next",
+   "query": "Returns a PreparedRequest for the next request in a redirect chain, if there is one.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/structures.py:CaseInsensitiveDict.lower_items",
+   "query": "Like iteritems(), but with all lowercase keys.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": 1,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/models.py:Response.close",
+   "query": "Releases the connection back to the pool.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": 7,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/cookies.py:MockResponse.__init__",
+   "query": "Make a MockResponse for `cookiejar` to read.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": 4,
+    "vector": 5,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "requests/cookies.py:RequestsCookieJar._find_no_duplicates",
+   "query": "Both ``__get_item__`` and ``get`` call this function: it's never used elsewhere in Requests.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/utils.py:parse_dict_header",
+   "query": "Parse lists of key, value pairs as described by RFC 2068 Section 2 and convert them into a python dict:",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 3,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "requests/adapters.py:HTTPAdapter.request_url",
+   "query": "Obtain the url to use when making the final request.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": null,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "requests/sessions.py:Session.close",
+   "query": "Closes all adapters and as such the session",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": 4,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/cookies.py:create_cookie",
+   "query": "Make a cookie from underspecified parameters.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": 1,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/models.py:PreparedRequest.prepare_body",
+   "query": "Prepares the given HTTP body data.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/models.py:Response.iter_lines",
+   "query": "Iterates over the response data, one line at a time.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": 3,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/utils.py:guess_filename",
+   "query": "Tries to guess the filename of the given object.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/utils.py:set_environ",
+   "query": "Set the environment variable 'env_name' to 'value'",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/models.py:RequestHooksMixin.deregister_hook",
+   "query": "Deregister a previously registered hook.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/cookies.py:RequestsCookieJar.copy",
+   "query": "Return a copy of this RequestsCookieJar.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 2,
+    "vector": 9,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "requests/sessions.py:merge_setting",
+   "query": "Determines appropriate setting for a given request, taking into account the explicit setting on that request, and the setting in the session.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/cookies.py:RequestsCookieJar.itervalues",
+   "query": "Dict-like itervalues() that returns an iterator of values of cookies from the jar.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "requests/models.py:Response.iter_content",
+   "query": "Iterates over the response data.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/utils.py:dotted_netmask",
+   "query": "Converts mask from /xx format to xxx.xxx.xxx.xxx",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": null,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/models.py:PreparedRequest.prepare",
+   "query": "Prepares the entire request with the given parameters.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": 4,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/models.py:Response.is_redirect",
+   "query": "True if this Response is a well-formed HTTP redirect that could have been processed automatically (by :meth:`Session.resolve_redirects`).",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": 4,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/utils.py:default_user_agent",
+   "query": "Return a string representing the default user agent.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/adapters.py:HTTPAdapter.get_connection",
+   "query": "DEPRECATED: Users should move to `get_connection_with_tls_context` for all subclasses of HTTPAdapter using Requests>=2.32.2.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/sessions.py:SessionRedirectMixin.should_strip_auth",
+   "query": "Decide whether Authorization header should be removed when redirecting",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/_internal_utils.py:unicode_is_ascii",
+   "query": "Determine if unicode string only contains ASCII characters.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/adapters.py:HTTPAdapter.proxy_headers",
+   "query": "Returns a dictionary of the headers to add to any request sent through a proxy.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 6,
+    "vector": 5,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "requests/utils.py:get_environ_proxies",
+   "query": "Return a dict of environment proxies.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 5,
+    "vector": 2,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "requests/_internal_utils.py:to_native_string",
+   "query": "Given a string object, regardless of type, returns a representation of that string in the native string type, encoding and decoding where necessary.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/models.py:PreparedRequest.prepare_cookies",
+   "query": "Prepares the given HTTP cookie data.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": 1,
+    "hybrid": 6
+   }
+  },
+  {
+   "label": "requests/sessions.py:Session.mount",
+   "query": "Registers a connection adapter to a prefix.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "requests/cookies.py:RequestsCookieJar.list_paths",
+   "query": "Utility method to list all the paths in the jar.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/cookies.py:RequestsCookieJar.get_policy",
+   "query": "Return the CookiePolicy instance used.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/adapters.py:HTTPAdapter.close",
+   "query": "Disposes of any internal state.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/sessions.py:Session.request",
+   "query": "Constructs a :class:`Request <Request>`, prepares it and sends it.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/models.py:PreparedRequest.prepare_url",
+   "query": "Prepares the given HTTP URL.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 10,
+    "vector": 5,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "requests/utils.py:_parse_content_type_header",
+   "query": "Returns content type and parameters from given header",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/auth.py:HTTPDigestAuth.handle_redirect",
+   "query": "Reset num_401_calls counter on redirects.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/auth.py:HTTPDigestAuth.handle_401",
+   "query": "Takes the given response and tries digest-auth, if needed.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/models.py:Response.apparent_encoding",
+   "query": "The apparent encoding, provided by the charset_normalizer or chardet libraries.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 5,
+    "vector": 4,
+    "hybrid": 6
+   }
+  },
+  {
+   "label": "requests/sessions.py:session",
+   "query": "Returns a :class:`Session` for context-management.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 9,
+    "vector": 1,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "requests/models.py:PreparedRequest.prepare_method",
+   "query": "Prepares the given HTTP method.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/cookies.py:RequestsCookieJar.__getitem__",
+   "query": "Dict-like __getitem__() for compatibility with client code.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 3,
+    "vector": 3,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "requests/cookies.py:RequestsCookieJar.iteritems",
+   "query": "Dict-like iteritems() that returns an iterator of name-value tuples from the jar.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/utils.py:parse_header_links",
+   "query": "Return a list of parsed link headers proxies.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": 6,
+    "vector": 4,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "requests/models.py:RequestEncodingMixin.path_url",
+   "query": "Build the path URL to use.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/cookies.py:get_cookie_header",
+   "query": "Produce an appropriate Cookie header string to be sent with `request`, or None.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/utils.py:dict_from_cookiejar",
+   "query": "Returns a key/value dictionary from a CookieJar.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 5,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "requests/utils.py:get_auth_from_url",
+   "query": "Given a url with authentication components, extract them into a tuple of username,password.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 8,
+    "vector": 10,
+    "hybrid": 8
+   }
+  },
+  {
+   "label": "requests/adapters.py:HTTPAdapter.get_connection_with_tls_context",
+   "query": "Returns a urllib3 connection for the given request and TLS settings.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": null,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "requests/cookies.py:extract_cookies_to_jar",
+   "query": "Extract the cookies from the response into a CookieJar.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "requests/cookies.py:RequestsCookieJar.__setitem__",
+   "query": "Dict-like __setitem__ for compatibility with client code.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/utils.py:dict_to_sequence",
+   "query": "Returns an internal sequence dictionary update.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/models.py:Response.text",
+   "query": "Content of the response, in unicode.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": 3,
+    "vector": 10,
+    "hybrid": 7
+   }
+  },
+  {
+   "label": "requests/sessions.py:SessionRedirectMixin.rebuild_method",
+   "query": "When being redirected we may want to change the method of the request based on certain specs or browser behavior.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 6,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "requests/cookies.py:remove_cookie_by_name",
+   "query": "Unsets a cookie by name, by default over all domains and paths.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 9,
+    "vector": 2,
+    "hybrid": 6
+   }
+  },
+  {
+   "label": "requests/models.py:RequestEncodingMixin._encode_files",
+   "query": "Build the body for a multipart/form-data request.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": 3,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/auth.py:_basic_auth_str",
+   "query": "Returns a Basic Auth string.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 2,
+    "vector": 7,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "requests/utils.py:rewind_body",
+   "query": "Move file pointer back to its recorded starting position so it can be read again on redirect.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": 5,
+    "vector": null,
+    "hybrid": 10
+   }
+  },
+  {
+   "label": "requests/models.py:Response.links",
+   "query": "Returns the parsed header links of the response, if any.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/cookies.py:merge_cookies",
+   "query": "Add cookies to cookiejar and returns a merged CookieJar.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/utils.py:prepend_scheme_if_needed",
+   "query": "Given a URL that may or may not have a scheme, prepend the given scheme.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "requests/sessions.py:SessionRedirectMixin.rebuild_proxies",
+   "query": "This method re-evaluates the proxy configuration by considering the environment variables.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/cookies.py:RequestsCookieJar.iterkeys",
+   "query": "Dict-like iterkeys() that returns an iterator of names of cookies from the jar.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/help.py:main",
+   "query": "Pretty-print the bug information as JSON.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/utils.py:get_netrc_auth",
+   "query": "Returns the Requests tuple auth for a given url from netrc.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": null,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "requests/models.py:Response.raise_for_status",
+   "query": "Raises :class:`HTTPError`, if one occurred.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": 4,
+    "vector": 5,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "requests/sessions.py:SessionRedirectMixin.rebuild_auth",
+   "query": "When being redirected we may want to strip authentication from the request to avoid leaking credentials.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/exceptions.py:JSONDecodeError.__reduce__",
+   "query": "The __reduce__ method called when pickling the object must be the one from the JSONDecodeError (be it json/simplejson) as it expects all the arguments for instantiation, not just one like the IOError, and the MRO would by default call the __reduce__ method from the IOError due to the inheritance order.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/utils.py:check_header_validity",
+   "query": "Verifies that header parts don't contain leading whitespace reserved characters, or return characters.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "requests/cookies.py:RequestsCookieJar.items",
+   "query": "Dict-like items() that returns a list of name-value tuples from the jar.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 3,
+    "vector": 5,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "requests/sessions.py:Session.merge_environment_settings",
+   "query": "Check the environment and merge it with some settings.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/exceptions.py:JSONDecodeError.__init__",
+   "query": "Construct the JSONDecodeError instance first with all args.",
+   "sharesNameWord": false,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "requests/utils.py:iter_slices",
+   "query": "Iterate over slices of a string.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/models.py:Response.is_permanent_redirect",
+   "query": "True if this Response one of the permanent versions of redirect.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "requests/help.py:_implementation",
+   "query": "Return a dict with the Python implementation and version.",
+   "sharesNameWord": true,
+   "package": "requests",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/padding.py:Padding.unpack",
+   "query": "Unpack padding specified in CSS style.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 4,
+    "vector": 10,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "rich/text.py:Text.copy_styles",
+   "query": "Copy styles from another Text instance.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/pretty.py:_Line.expand",
+   "query": "Expand this line by adding children on their own line.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 5,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "rich/_stack.py:Stack.push",
+   "query": "Push an item on to the stack (append in stack nomenclature).",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/console.py:Console.export_svg.escape_text",
+   "query": "HTML escape text and replace spaces with nbsp.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 3,
+    "vector": 2,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "rich/prompt.py:Confirm.render_default",
+   "query": "Render the default as (y) or (n) rather than True/False.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": 2,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "rich/progress.py:Progress.get_renderables",
+   "query": "Get a number of renderables for the progress display.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 4,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/pretty.py:install",
+   "query": "Install automatic pretty printing in the Python REPL.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 3,
+    "vector": 7,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "rich/layout.py:Splitter.divide",
+   "query": "Divide a region amongst several child layouts.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 4,
+    "vector": 1,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "rich/progress.py:Progress.reset",
+   "query": "Reset a task so completed is 0 and the clock is reset.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/markup.py:Tag.markup",
+   "query": "Get the string representation of this tag.",
+   "sharesNameWord": false,
+   "package": "rich",
+   "ranks": {
+    "bm25": 9,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/style.py:Style.from_meta",
+   "query": "Create a new style with meta data.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 3,
+    "vector": 3,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "rich/console.py:Console.render",
+   "query": "Render an object in to an iterable of `Segment` instances.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/prompt.py:PromptBase.process_response",
+   "query": "Process response from user, convert to prompt type.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 7,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "rich/color.py:Color.get_ansi_codes",
+   "query": "Get the ANSI escape codes for this color.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 5,
+    "vector": null,
+    "hybrid": 7
+   }
+  },
+  {
+   "label": "rich/control.py:escape_control_codes",
+   "query": "Replace control codes with their \"escaped\" equivalent in the given text.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/text.py:Text.fit",
+   "query": "Fit the text in to given width by chopping in to lines.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/text.py:Text.append",
+   "query": "Add text with an optional style.",
+   "sharesNameWord": false,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/_wrap.py:words",
+   "query": "Yields each word from the text as a tuple containing (start_index, end_index, word).",
+   "sharesNameWord": false,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/style.py:Style.update_link",
+   "query": "Get a copy with a different value for link.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/console.py:Console.export_html",
+   "query": "Generate HTML from console contents (requires record=True argument in constructor).",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "rich/segment.py:Segment.is_control",
+   "query": "Check if the segment contains control codes.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": 2,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "rich/text.py:Text.from_markup",
+   "query": "Create Text instance from markup.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/style.py:Style.background_style",
+   "query": "A Style with background only.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/color_triplet.py:ColorTriplet.hex",
+   "query": "get the color triplet in CSS style.",
+   "sharesNameWord": false,
+   "package": "rich",
+   "ranks": {
+    "bm25": 10,
+    "vector": 7,
+    "hybrid": 5
+   }
+  },
+  {
+   "label": "rich/layout.py:Layout.tree",
+   "query": "Get a tree renderable to show layout structure.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 6,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "rich/abc.py:RichRenderable.__subclasshook__",
+   "query": "Check if this class supports the rich render protocol.",
+   "sharesNameWord": false,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/text.py:Text.highlight_words",
+   "query": "Highlight words with a style.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 4,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/_win32_console.py:LegacyWindowsTerm.erase_line",
+   "query": "Erase all content on the line the cursor is currently located at",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 2,
+    "vector": null,
+    "hybrid": 7
+   }
+  },
+  {
+   "label": "rich/table.py:Table._calculate_column_widths",
+   "query": "Calculate the widths of each column, including padding, not including borders.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/live.py:Live.update",
+   "query": "Update the renderable that is being displayed",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "rich/progress.py:Progress.wrap_file",
+   "query": "Track progress file reading from a binary file.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 3,
+    "vector": null,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "rich/segment.py:Segment.align_middle",
+   "query": "Aligns lines to middle (adds extra lines to above and below as required).",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/align.py:Align.left",
+   "query": "Align a renderable to the left.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 9,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/markdown.py:MarkdownContext.on_text",
+   "query": "Called when the parser visits text.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/pretty.py:pprint",
+   "query": "A convenience function for pretty printing.",
+   "sharesNameWord": false,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": 9
+   }
+  },
+  {
+   "label": "rich/layout.py:Layout.split_row",
+   "query": "Split the layout in to a row (layouts side by side).",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/style.py:Style.combine",
+   "query": "Combine styles and get result.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/syntax.py:Syntax.guess_lexer",
+   "query": "Guess the alias of the Pygments lexer to use based on a path and an optional string of code.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/console.py:Console.bell",
+   "query": "Play a 'bell' sound (if supported by the terminal).",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": null,
+    "hybrid": 10
+   }
+  },
+  {
+   "label": "rich/segment.py:Segment.get_shape",
+   "query": "Get the shape (enclosing rectangle) of a list of lines.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/theme.py:ThemeStack.push_theme",
+   "query": "Push a theme on the top of the stack.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 2,
+    "vector": 6,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "rich/progress.py:BarColumn.render",
+   "query": "Gets a progress bar widget for a task.",
+   "sharesNameWord": false,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 9,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "rich/repr.py:auto.do_replace.auto_repr",
+   "query": "Create repr string from __rich_repr__",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/console.py:Console.export_svg.make_tag",
+   "query": "Make a tag from name, content, and attributes.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/_win32_console.py:SetConsoleTitle",
+   "query": "Sets the title of the current console window",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 5,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "rich/segment.py:Segment.adjust_line_length",
+   "query": "Adjust a line to a given width (cropping or padding as required).",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 5,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/_inspect.py:Inspect._get_signature",
+   "query": "Get a signature for a callable.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/_windows_renderer.py:legacy_windows_render",
+   "query": "Makes appropriate Windows Console API calls based on the segments in the buffer.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/pretty.py:_is_dataclass_repr",
+   "query": "Check if an instance of a dataclass contains the default repr.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 3,
+    "vector": null,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "rich/table.py:Column.flexible",
+   "query": "Check if this column is flexible.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/style.py:StyleStack.push",
+   "query": "Push a new style on to the stack.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/__init__.py:get_console",
+   "query": "Get a global :class:`~rich.console.Console` instance.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/style.py:Style.chain",
+   "query": "Combine styles from positional argument in to a single style.",
+   "sharesNameWord": false,
+   "package": "rich",
+   "ranks": {
+    "bm25": 6,
+    "vector": 8,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "rich/progress.py:Progress.remove_task",
+   "query": "Delete a task if it exists.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": 1,
+    "hybrid": 9
+   }
+  },
+  {
+   "label": "rich/live.py:Live.refresh",
+   "query": "Update the display of the Live Render.",
+   "sharesNameWord": false,
+   "package": "rich",
+   "ranks": {
+    "bm25": 2,
+    "vector": null,
+    "hybrid": 9
+   }
+  },
+  {
+   "label": "rich/console.py:Console._render_buffer",
+   "query": "Render buffered output, and clear buffer.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 5,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "rich/live.py:Live._enable_redirect_io",
+   "query": "Enable redirecting of stdout / stderr.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/_win32_console.py:LegacyWindowsTerm.cursor_position",
+   "query": "Returns the current position of the cursor (0-based)",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 9,
+    "vector": 7,
+    "hybrid": 7
+   }
+  },
+  {
+   "label": "rich/console.py:Console.__enter__",
+   "query": "Own context manager to enter buffer context.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 9,
+    "vector": null,
+    "hybrid": 9
+   }
+  },
+  {
+   "label": "rich/segment.py:Segment.remove_color",
+   "query": "Remove all color from an iterable of segments.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/console.py:Console.render_str",
+   "query": "Convert a string to a Text instance.",
+   "sharesNameWord": false,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/console.py:Console._check_buffer",
+   "query": "Check if the buffer may be rendered.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/color.py:Color.downgrade",
+   "query": "Downgrade a color system to a system with fewer colors.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 2,
+    "vector": 10,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "rich/segment.py:Segment.split_lines",
+   "query": "Split a sequence of segments in to a list of lines.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/progress.py:Task.get_time",
+   "query": "float: Get the current time, in seconds.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 9,
+    "vector": 2,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "rich/_win32_console.py:LegacyWindowsTerm._get_cursor_size",
+   "query": "Get the percentage of the character cell that is filled by the cursor",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/_win32_console.py:LegacyWindowsTerm.move_cursor_down",
+   "query": "Move the cursor down a single cell",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/layout.py:Layout.unsplit",
+   "query": "Reset splits to initial state.",
+   "sharesNameWord": false,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/prompt.py:PromptBase.pre_prompt",
+   "query": "Hook to display something before the prompt.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": 1,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "rich/progress.py:Progress.__rich__",
+   "query": "Makes the Progress class itself renderable.",
+   "sharesNameWord": false,
+   "package": "rich",
+   "ranks": {
+    "bm25": 3,
+    "vector": 4,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "rich/ansi.py:AnsiDecoder.decode",
+   "query": "Decode ANSI codes in an iterable of lines.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/layout.py:Splitter.get_tree_icon",
+   "query": "Get the icon (emoji) used in layout.tree",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 5,
+    "vector": 3,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "rich/text.py:Text.copy",
+   "query": "Return a copy of this instance.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 4,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/highlighter.py:_combine_regex",
+   "query": "Combine a number of regexes in to a single regex.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/color.py:Color.system",
+   "query": "Get the native color system for this color.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/text.py:Text.markup",
+   "query": "Get console markup to render this Text.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/table.py:Table._collapse_widths",
+   "query": "Reduce widths so that the total is under max_width.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/segment.py:Segment.apply_style",
+   "query": "Apply style(s) to an iterable of segments.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/text.py:Text.apply_meta",
+   "query": "Apply metadata to the text, or a portion of the text.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/text.py:Text.pad_left",
+   "query": "Pad the left with a given character.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 2,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/syntax.py:Syntax.default_lexer",
+   "query": "A Pygments Lexer to use if one is not specified or invalid.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/style.py:Style.link_id",
+   "query": "Get a link id, used in ansi code for links.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 4,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/filesize.py:pick_unit_and_suffix",
+   "query": "Pick a suffix and base for the given size.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/progress.py:TaskProgressColumn.render_speed",
+   "query": "Render the speed in iterations per second.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 9,
+    "vector": null,
+    "hybrid": 4
+   }
+  },
+  {
+   "label": "rich/table.py:Column.copy",
+   "query": "Return a copy of this Column.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/style.py:Style.color",
+   "query": "The foreground color or None if it is not set.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/tree.py:Tree.__rich_console__.make_guide",
+   "query": "Make a Segment for a level of the guide lines.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/layout.py:Layout.split_column",
+   "query": "Split the layout in to a column (layouts stacked on top of each other).",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/spinner.py:Spinner.update",
+   "query": "Updates attributes of a spinner after it has been started.",
+   "sharesNameWord": false,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/console.py:Console._write_buffer",
+   "query": "Write the buffer to the output file.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 3,
+    "vector": 4,
+    "hybrid": 3
+   }
+  },
+  {
+   "label": "rich/filesize.py:decimal",
+   "query": "Convert a filesize in to a string (powers of 1000, SI prefixes).",
+   "sharesNameWord": false,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "label": "rich/console.py:Console._exit_buffer",
+   "query": "Leave buffer context, and render content if required.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/console.py:Console.pop_render_hook",
+   "query": "Pop the last renderhook from the stack.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": 2,
+    "hybrid": 6
+   }
+  },
+  {
+   "label": "rich/console.py:Console.push_render_hook",
+   "query": "Add a new render hook to the stack.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 2,
+    "vector": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "rich/_pick.py:pick_bool",
+   "query": "Pick the first non-none bool or return the last value.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 3,
+    "vector": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "rich/text.py:Text.from_ansi",
+   "query": "Create a Text object from a string containing ANSI escape codes.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": null,
+    "vector": null,
+    "hybrid": null
+   }
+  },
+  {
+   "label": "rich/progress.py:Progress.update",
+   "query": "Update information associated with a task.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": 3,
+    "hybrid": 2
+   }
+  },
+  {
+   "label": "rich/_win32_console.py:LegacyWindowsTerm.write_styled",
+   "query": "Write styled text to the terminal.",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 1,
+    "vector": null,
+    "hybrid": 9
+   }
+  },
+  {
+   "label": "rich/_win32_console.py:LegacyWindowsTerm.set_title",
+   "query": "Set the title of the terminal window",
+   "sharesNameWord": true,
+   "package": "rich",
+   "ranks": {
+    "bm25": 5,
+    "vector": 2,
+    "hybrid": 3
+   }
+  }
+ ]
+}
