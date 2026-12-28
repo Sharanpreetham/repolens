@@ -76,6 +76,37 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(2, symbols["Parcel.record_scan"]["start"])
         self.assertTrue(symbols["Parcel.record_scan"]["text"].lstrip().startswith("@staticmethod"))
 
+    def test_every_class_line_is_indexed_once(self):
+        source = ("class Config:\n    def load(self):\n        return 1\n\n    RETRY_LIMIT = 7\n\n"
+                  "    class Meta:\n        ordering = 'name'\n\n    def save(self):\n        return 2\n\n"
+                  "    alias = save\n")
+        self.write("config.py", source)
+        self.index.refresh()
+        chunks = self.index.index.chunks
+        covered = sorted(line for chunk in chunks for line in range(chunk.start, chunk.end + 1))
+        expected = [number for number, line in enumerate(source.splitlines(), 1) if line.strip()]
+        self.assertEqual(expected, covered)
+        match = self.index.index.search("RETRY_LIMIT", 1)[0]
+        self.assertEqual(("Config", 5, 5), (match["symbol"], match["start"], match["end"]))
+
+    def test_index_limit_thins_every_folder_and_leaves_tests_until_last(self):
+        for folder in ("alpha", "beta", "tests", "zeta"):
+            for number in range(3):
+                self.write(f"{folder}/file{number}.py", f"def {folder}_{number}(): pass")
+        with patch("repolens_core.index.MAX_CHUNKS", 6):
+            state = self.index.refresh()
+        self.assertTrue(state["limited"])
+        self.assertEqual(["alpha/file0.py", "alpha/file1.py", "beta/file0.py", "beta/file1.py",
+                          "zeta/file0.py", "zeta/file1.py"], list(self.index.files))
+
+    def test_word_endings_match_and_long_symbols_appear_once(self):
+        body = "".join(f"    validated_{number} = {number}\n" for number in range(120))
+        self.write("orders.py", "def validate_order():\n" + body + "\ndef cancel(): pass\n")
+        self.index.refresh()
+        matches = self.index.index.search("Where is order validation?", 5)
+        self.assertEqual(1, [match["symbol"] for match in matches].count("validate_order"))
+        self.assertIn("validation", matches[0]["matchedTerms"])
+
     def test_git_ignores_untracked_files_and_handles_nested_workspace(self):
         git = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--is-inside-work-tree"], capture_output=True)
         if git.returncode:
@@ -131,10 +162,18 @@ class AnswerTests(unittest.TestCase):
 
     def test_weak_semantic_rank_does_not_bypass_evidence_gate(self):
         match = {"id": "S1", "text": "def invoice_total(): return 50",
-                 "matchedTerms": ["invoice"], "similarity": .21}
+                 "matchedTerms": ["invoice"], "coverage": .15, "similarity": .21}
         query = "invoice launch planet"
         self.assertEqual("insufficient", evidence(query, [match], .48)["status"])
         self.assertEqual("evidence", evidence(query, [{**match, "similarity": .60}], .48)["status"])
+        # Without vectors, the share of the question that matched decides.
+        self.assertEqual("insufficient", evidence(query, [match])["status"])
+        self.assertEqual("evidence", evidence(query, [{**match, "coverage": .5}])["status"])
+
+    def test_results_sharing_no_word_with_the_question_are_not_quoted(self):
+        good = {"id": "S1", "text": "invoice = 50", "matchedTerms": ["invoice"], "coverage": 1, "similarity": .5}
+        weak = {"id": "S2", "text": "planet = 7", "matchedTerms": [], "coverage": 0, "similarity": .1}
+        self.assertEqual([["S1"]], [claim["sources"] for claim in evidence("invoice", [good, weak], .4)["claims"]])
 
     def test_context_budget_preserves_complete_citation_ranges(self):
         match = {"id": "S1", "path": "rates.py", "symbol": "fee", "start": 1, "end": 1,

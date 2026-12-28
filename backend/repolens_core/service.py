@@ -4,7 +4,6 @@ from time import perf_counter
 
 from .answers import Ollama, context_for, evidence
 from .index import WorkspaceIndex
-from .retrieval import MiniLM
 
 MAX_QUERY = 2000
 
@@ -38,9 +37,8 @@ class RepoLens:
             match["inContext"] = match["id"] in context_ids
         retrieval_ms = round((perf_counter() - started) * 1000, 2)
         emit("sources", {"matches": matches, "retrievalMs": retrieval_ms})
-        embedder = self.workspace.embedder
-        threshold = embedder.threshold if strategy != "bm25" and isinstance(embedder, MiniLM) else None
-        result = evidence(text, matches, threshold)
+        floor = None if strategy == "bm25" else self.workspace.embedder.evidence_floor
+        result = evidence(text, matches, floor)
         notice = None
         generation_ms = None
         if self.generator and result["status"] != "insufficient" and context:

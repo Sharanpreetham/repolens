@@ -4,6 +4,9 @@ Query:  the first sentence of a function's docstring.
 Target: that function.
 Every docstring is blanked out before indexing, otherwise the query would match its own text.
 Line numbers are preserved, so targets are still checked by file and symbol.
+
+Refusal is measured by also asking each package questions sampled from the other packages.
+A few of those may have a fair answer anyway, so a perfect refusal rate is not expected.
 """
 
 import argparse
@@ -21,11 +24,15 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
+from repolens_core.answers import evidence
 from repolens_core.index import WorkspaceIndex
 from repolens_core.retrieval import CharacterVectors, MiniLM, words
 
 # Pinned so the corpus is the same on every run.
 PACKAGES = ["requests==2.32.3", "flask==3.0.3", "click==8.1.7", "httpx==0.27.2", "networkx==3.3", "rich==13.9.2"]
+# Retrieval settings are chosen on these. The packages above are only for the final measurement.
+TUNING_PACKAGES = ["werkzeug==3.0.4", "jinja2==3.1.4", "scrapy==2.11.2", "marshmallow==3.22.0",
+                   "paramiko==3.5.0", "pytest==8.3.3"]
 STRATEGIES = ("bm25", "vector", "hybrid")
 FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
 
@@ -90,28 +97,45 @@ def prepare(wheel: Path, target: Path) -> list[dict]:
 
 
 def evaluate(job) -> dict:
-    wheel, limit, seed, embedding = job
+    wheel, others, limit, seed, embedding = job
+    foreign = []
+    for other in others:
+        with TemporaryDirectory() as directory:
+            foreign += prepare(other, Path(directory))
     with TemporaryDirectory() as directory:
         root = Path(directory).resolve()
         questions = prepare(wheel, root)
         questions = random.Random(seed).sample(questions, min(limit, len(questions)))
-        index = WorkspaceIndex(root, None, MiniLM() if embedding == "minilm" else CharacterVectors())
+        own = {question["query"] for question in questions}
+        foreign = [question["query"] for question in foreign if question["query"] not in own]
+        foreign = random.Random(seed).sample(foreign, min(limit, len(foreign)))
+        embedder = MiniLM() if embedding == "minilm" else CharacterVectors()
+        index = WorkspaceIndex(root, None, embedder)
         try:
             stats = index.refresh()
             indexed = {f"{chunk.path}:{chunk.symbol}" for chunk in index.index.chunks}
             rows = []
+
+            def refuses(query, strategy, matches):
+                floor = None if strategy == "bm25" else embedder.evidence_floor
+                return evidence(query, matches[:5], floor)["status"] == "insufficient"
+
             for question in questions:
                 if question["label"] not in indexed:
                     raise ValueError(f"Target was not indexed: {question['label']}")
-                ranks = {}
+                ranks, refused = {}, {}
                 for strategy in STRATEGIES:
-                    labels = [f"{match['path']}:{match['symbol']}"
-                              for match in index.index.search(question["query"], 10, strategy)]
+                    matches = index.index.search(question["query"], 10, strategy)
+                    labels = [f"{match['path']}:{match['symbol']}" for match in matches]
+                    refused[strategy] = refuses(question["query"], strategy, matches)
                     ranks[strategy] = labels.index(question["label"]) + 1 if question["label"] in labels else None
-                rows.append({**question, "package": wheel.name.split("-")[0], "ranks": ranks})
+                rows.append({**question, "package": wheel.name.split("-")[0], "ranks": ranks, "refused": refused})
+            foreign_refused = {strategy: sum(refuses(query, strategy, index.index.search(query, 5, strategy))
+                                             for query in foreign) for strategy in STRATEGIES}
         finally:
             index.close()
-    return {"package": wheel.name, "files": stats["files"], "chunks": stats["chunks"],
+    return {"foreign": len(foreign), "foreignRefused": foreign_refused,
+            "package": wheel.name, "files": stats["files"], "chunks": stats["chunks"],
             "limited": stats["limited"], "rows": rows}
 
 
@@ -124,6 +148,19 @@ def summarize(rows: list[dict]) -> dict:
             "mrrAt10": round(sum(1 / rank for rank in ranks if rank) / len(rows), 3),
         }
     return {"questions": len(rows), **{strategy: metrics(strategy) for strategy in STRATEGIES}}
+
+
+def refusal(rows: list[dict], packages: list[dict]) -> dict:
+    """Refusals of other packages' questions (wanted) and of questions whose answer was found (unwanted)."""
+    report = {}
+    for strategy in STRATEGIES:
+        found = [row for row in rows if row["ranks"][strategy] and row["ranks"][strategy] <= 5]
+        report[strategy] = {
+            "foreignRefused": round(sum(package["foreignRefused"][strategy] for package in packages)
+                                    / sum(package["foreign"] for package in packages), 3),
+            "foundButRefused": round(sum(row["refused"][strategy] for row in found) / len(found), 3),
+        }
+    return report
 
 
 def paired_interval(rows: list[dict], left: str, right: str, seed: int, rounds: int = 2000) -> list[float]:
@@ -141,20 +178,27 @@ def main():
     parser.add_argument("--per-package", type=int, default=100)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--embedding", choices=["character", "minilm"], default="character")
+    parser.add_argument("--split", choices=["test", "tune"], default="test")
+    parser.add_argument("--wheels", type=Path, help="Folder to keep downloaded wheels in and reuse")
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    pins = PACKAGES if args.split == "test" else TUNING_PACKAGES
     with TemporaryDirectory() as directory:
-        subprocess.run([sys.executable, "-m", "pip", "download", "--quiet", "--no-deps",
-                        "--only-binary=:all:", "--dest", directory, *PACKAGES], check=True)
-        jobs = [(wheel, args.per_package, args.seed, args.embedding) for wheel in sorted(Path(directory).glob("*.whl"))]
+        folder = args.wheels / args.split if args.wheels else Path(directory)
+        if len(list(folder.glob("*.whl"))) != len(pins):
+            subprocess.run([sys.executable, "-m", "pip", "download", "--quiet", "--no-deps",
+                            "--only-binary=:all:", "--dest", str(folder), *pins], check=True)
+        wheels = sorted(folder.glob("*.whl"))
+        jobs = [(wheel, [other for other in wheels if other != wheel], args.per_package, args.seed, args.embedding) for wheel in wheels]
         with ProcessPoolExecutor(args.workers) as pool:
             packages = list(pool.map(evaluate, jobs))
     rows = [row for package in packages for row in package.pop("rows")]
     report = {
-        "seed": args.seed, "vectorizer": args.embedding, "pins": PACKAGES, "packages": packages,
+        "split": args.split, "seed": args.seed, "vectorizer": args.embedding, "pins": pins, "packages": packages,
         "overall": summarize(rows),
         "noNameOverlap": summarize([row for row in rows if not row["sharesNameWord"]]),
+        "refusal": refusal(rows, packages),
         "perPackage": {name: summarize([row for row in rows if row["package"] == name])
                        for name in sorted({row["package"] for row in rows})},
         "hybridMinusBm25RecallAt5": {

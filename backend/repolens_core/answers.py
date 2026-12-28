@@ -4,7 +4,7 @@ import json
 from time import monotonic
 from urllib.request import ProxyHandler, Request, build_opener
 
-from .retrieval import STOP, words
+from .retrieval import query_terms, stem, supported, words
 
 OLLAMA = "http://127.0.0.1:11434"
 MAX_CONTEXT_BYTES = 16_000
@@ -134,21 +134,19 @@ class Ollama:
         raise ValueError("Ollama did not complete its response")
 
 
-def evidence(query: str, matches: list[dict], semantic_threshold: float | None = None) -> dict:
-    terms = {word for word in words(query) if word not in STOP}
-    semantic_ids = {
-        match["id"] for match in matches
-        if semantic_threshold is not None and (match["similarity"] or 0) >= semantic_threshold
-    }
-    relevant = [match for match in matches if match["matchedTerms"] or match["id"] in semantic_ids]
-    if not relevant or (len(terms) >= 3 and not semantic_ids
-                        and len({term for match in relevant for term in match["matchedTerms"]}) < 2):
+def evidence(query: str, matches: list[dict], floor: float | None = None) -> dict:
+    """Quote the most relevant lines, or report that nothing retrieved is close to the question."""
+    if not supported(matches, floor):
         return {"status": "insufficient", "claims": []}
+    terms = query_terms(query).keys()
     excerpts = []
     seen = set()
-    for match in relevant:
+    for match in matches:
+        # Do not quote a result that shares no word with the question unless it is very similar.
+        if not match["matchedTerms"] and (floor is None or (match["similarity"] or 0) < floor):
+            continue
         lines = [line.strip() for line in match["text"].splitlines() if line.strip()]
-        best = max(lines, key=lambda line: len(terms.intersection(words(line))), default="")
+        best = max(lines, key=lambda line: len(terms & {stem(word) for word in words(line)}), default="")
         if best and best not in seen:
             excerpts.append({"text": best[:240], "sources": [match["id"]]})
             seen.add(best)

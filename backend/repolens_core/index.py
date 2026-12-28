@@ -6,9 +6,9 @@ from pathlib import Path
 from time import perf_counter
 
 from .retrieval import CharacterVectors, HybridIndex, MiniLM
-from .source import MAX_FILES, MAX_SOURCE_BYTES, Chunk, digest, parse, paths, read_source
+from .source import MAX_FILES, MAX_SOURCE_BYTES, Chunk, digest, parse, paths, prioritized, read_source
 
-MAX_CHUNKS = 6_000
+MAX_CHUNKS = 12_000
 
 
 class WorkspaceIndex:
@@ -39,7 +39,7 @@ class WorkspaceIndex:
         bytes_read = 0
         limited = False
 
-        for position, path in enumerate(paths(self.root)):
+        for position, path in enumerate(prioritized(list(paths(self.root)))):
             if position >= MAX_FILES or bytes_read >= MAX_SOURCE_BYTES:
                 limited = True
                 break
@@ -61,10 +61,11 @@ class WorkspaceIndex:
                 break
             next_files[path] = (revision, chunks)
 
+        next_files = dict(sorted(next_files.items()))
         snapshot = digest(json.dumps(
             [(path, record[0]) for path, record in next_files.items()], ensure_ascii=True
         ).encode())
-        reused = len(self.index.vectors)
+        reused = len(self.index.chunks)
         embedded = 0
         if snapshot != self.snapshot:
             chunks = [chunk for _, group in next_files.values() for chunk in group]

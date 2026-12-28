@@ -6,20 +6,50 @@
 
 - **Leakage control.** Module, class and function docstrings are blanked before indexing. Line numbers do not move. A unit test checks that no docstring text survives. Comments stay, as they would in a real repository.
 - **Exclusions.** Sentences under five words, sentences used by more than one function, and overloaded symbols are dropped because they have no single right answer.
-- **No tuning.** The retrieval settings are the released defaults. Nothing was adjusted after seeing these results.
+- **Separate tuning set.** Ranking choices were made on six other packages (Werkzeug, Jinja2, Scrapy, marshmallow, Paramiko, pytest) with `--split tune`. Ranking was not changed after the final run on the packages below.
 
 | Questions | Strategy | Recall@1 | Recall@5 | MRR@10 |
 | --- | --- | ---: | ---: | ---: |
-| All 600 | BM25 | 39.5% | 67.5% | 0.510 |
-| | Character trigrams | 38.0% | 65.0% | 0.496 |
-| | Hybrid | 38.3% | 71.0% | 0.518 |
-| 131 sharing no word with the function name | BM25 | 15.3% | 35.9% | 0.245 |
-| | Character trigrams | 17.6% | 38.9% | 0.264 |
-| | Hybrid | 13.7% | 39.7% | 0.243 |
+| All 600 | BM25 | 39.3% | 72.5% | 0.529 |
+|  | Character trigrams | 37.8% | 65.5% | 0.497 |
+|  | BM25 + character trigrams | 39.7% | 72.8% | 0.537 |
+|  | MiniLM | 44.8% | 74.3% | 0.573 |
+|  | BM25 + MiniLM | 48.7% | 77.0% | 0.607 |
+| 131 sharing no word with the function name | BM25 | 22.9% | 47.3% | 0.337 |
+|  | Character trigrams | 16.8% | 39.7% | 0.261 |
+|  | BM25 + character trigrams | 16.0% | 42.0% | 0.284 |
+|  | MiniLM | 22.1% | 55.7% | 0.356 |
+|  | BM25 + MiniLM | 23.7% | 55.0% | 0.364 |
 
-The paired bootstrap interval for hybrid minus BM25 Recall@5 is +0.8 to +6.2 points on all questions, and -3.1 to +10.7 on the 131 harder ones, so the gain is not established there.
+The paired bootstrap interval for BM25 + MiniLM minus BM25 Recall@5 is +2.0 to +7.3 points on all questions and +1.5 to +13.7 on the 131 harder ones. With character trigrams, the gain over BM25 is no longer established: stemming helped BM25 more than it helped the hybrid.
 
-Docstrings are written by people who know the code, so they are not the same as a newcomer's questions. A related function can also be a reasonable answer that this scoring counts as wrong. MiniLM has not been run on this set. [Per-question ranks](../eval/results-docstrings.json) are included.
+### What changed since v0.1.1, and what did not help
+
+The v0.1.1 hybrid scored 71.0% Recall@5 on all questions and 39.7% on the harder ones.
+
+| Experiment, on the tuning packages | Outcome |
+| --- | --- |
+| Remove MiniLM's 0.48 similarity cutoff | Kept. MiniLM alone rose from 24% to 50% Recall@5 on the harder questions. The earlier finding that MiniLM adds nothing came from this setting and from very small fixtures. |
+| Normalize word endings | Kept. Hybrid Recall@5 rose from 59.4% to 61.2%. |
+| Show each long function once | Kept. A small gain, 58.5% to 59.4%, and less repetition. |
+| Add the names of calling functions to each chunk | Rejected. BM25 Recall@5 fell from 55.6% to 53.8%. |
+| Weight trigrams by rarity | Rejected. Hybrid Recall@5 fell from 59.4% to 56.2%. |
+| Adjust BM25 constants, field weights and the fusion constant | Left alone. Differences were within noise. |
+
+### Refusing unsupported questions
+
+Each package was also asked 100 questions sampled from the other five. "Found but refused" is the cost: questions whose target was in the top five but which were refused anyway.
+
+| Strategy | Other packages' questions refused | Found but refused |
+| --- | ---: | ---: |
+| v0.1.1 hybrid | 20.3% | 0.9% |
+| BM25 | 42.8% | 0.7% |
+| BM25 + character trigrams | 72.3% | 0.5% |
+| BM25 + MiniLM | 81.2% | 0.6% |
+
+The rule adds similarity to half the matched share of the question. A first version tuned only on docstrings refused 10 of 24 answerable fixture questions, so the floor was lowered using all 60 fixture questions. That means **the fixture refusal counts below are no longer held out**, and the package figures come from a second run with the lowered floor. Questions that share a common word such as "configured" with a large codebase can still get through.
+
+Docstrings are written by people who know the code, so they are not the same as a newcomer's questions. A related function can also be a reasonable answer that this scoring counts as wrong. Per-question ranks are included for [character](../eval/results-docstrings.json) and [MiniLM](../eval/results-docstrings-minilm.json) runs.
 
 ```shell
 python -B eval/docstring_benchmark.py --output results-docstrings.json
@@ -34,15 +64,17 @@ The fixtures are the bundled Parcel Service workspace and two authored projects,
 
 | Strategy | Recall@5 | MRR@5 | Valid source ranges | Unsupported abstentions | Answerable abstentions |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| BM25 | 91.0% | 0.958 | 100% | 6/6 | 4/24 |
+| BM25 | 92.4% | 0.951 | 100% | 6/6 | 3/24 |
 | Character trigrams | 77.1% | 0.701 | 100% | 6/6 | 5/24 |
-| BM25 + character trigrams | 91.0% | 0.951 | 100% | 6/6 | 4/24 |
+| BM25 + character trigrams | 94.4% | 0.951 | 100% | 6/6 | 5/24 |
+| MiniLM | 96.5% | 0.969 | 100% | 6/6 | 3/24 |
+| BM25 + MiniLM | 96.5% | 0.948 | 100% | 6/6 | 3/24 |
 
 **Recall@5** is the mean fraction of each question's required sources retrieved. **MRR@5** measures how early the first labeled source appears. The citation check compares the excerpt to its saved line range and verifies the file hash. Abstention results describe the evidence heuristic. They do not measure the correctness or support of generated explanations.
 
 In Parcel Service, changing 50.00 to 60.00 preserved the file size, changed the snapshot, and reused 14 of 15 vectors. Only the changed chunk was embedded. The warm-start runs reused every vector across all three fixtures.
 
-The two leading strategies tied on recall. BM25 slightly led on MRR. The hybrid missed evidence on questions about borrowing periods and multi-step invoice or return behavior. Questions requiring several sources can receive some relevant evidence without every expected source appearing. These cases inform the next experiment with a larger candidate pool and resolved imports.
+Questions requiring several sources can receive some relevant evidence without every expected source appearing.
 
 The report includes p50 and p95 retrieval latency, cold and warm index times, Python heap allocations, and a same-size edit measurement on the same Windows machine. Heap allocations exclude native model memory. Warm startup still checks and parses sources. SQLite reuses the vectors. The p95 values come from 30 queries per strategy and exclude file scanning, model generation, and UI overhead.
 
@@ -51,8 +83,6 @@ python -B eval/benchmark.py --split dev
 python -B eval/benchmark.py --split holdout --output results.json
 python -B eval/benchmark.py --split holdout --embedding minilm --output minilm-results.json
 ```
-
-The optional MiniLM comparison used the same questions and source revisions. BM25 plus MiniLM reached 91.0% Recall@5 and 0.958 MRR@5. MiniLM alone reached 59.0% Recall@5 and 0.625 MRR@5 at the configured threshold. The semantic hybrid did not improve retrieval recall over BM25 and took longer. This supports keeping MiniLM optional for this release.
 
 The [character report](../eval/results-character.json) and [MiniLM report](../eval/results-minilm.json) include expected sources, ranks, citation counts, and timings for every question.
 

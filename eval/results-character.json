@@ -11,42 +11,42 @@
   },
   "fixtures": {
     "parcel_service": {
-      "pythonHeapPeakBytes": 227669,
+      "pythonHeapPeakBytes": 277059,
       "revision": "0e3f6a5937fdd52c8c1ed3203af69a04fa2034b4af9f8ac748c3060b76025f36",
       "files": 3,
       "chunks": 15,
-      "coldMs": 184.95,
-      "warmMs": 270.58,
+      "coldMs": 101.49,
+      "warmMs": 45.36,
       "warmReused": 15
     },
     "library": {
-      "pythonHeapPeakBytes": 229320,
+      "pythonHeapPeakBytes": 229269,
       "revision": "c559ec016b578460c220c93ed1a93d0de4ffc76178e04b88803265326524b850",
       "files": 3,
       "chunks": 16,
-      "coldMs": 228.17,
-      "warmMs": 190.53,
+      "coldMs": 39.67,
+      "warmMs": 35.35,
       "warmReused": 16
     },
     "studio": {
-      "pythonHeapPeakBytes": 225334,
+      "pythonHeapPeakBytes": 257573,
       "revision": "7b56651c8cc7651ac3b66cd91a8d4ac0f5b6cff19544726aed3d831a56ef6634",
       "files": 3,
       "chunks": 15,
-      "coldMs": 232.26,
-      "warmMs": 161.84,
+      "coldMs": 46.0,
+      "warmMs": 46.84,
       "warmReused": 15
     }
   },
   "metrics": {
     "bm25": {
-      "recallAt5": 0.9097,
-      "mrrAt5": 0.9583,
+      "recallAt5": 0.9236,
+      "mrrAt5": 0.9514,
       "citationValidity": 1.0,
       "unsupportedAbstention": "6/6",
-      "answerableAbstention": "4/24",
-      "p50Ms": 0.303,
-      "p95Ms": 0.888
+      "answerableAbstention": "3/24",
+      "p50Ms": 0.093,
+      "p95Ms": 0.166
     },
     "vector": {
       "recallAt5": 0.7708,
@@ -54,17 +54,17 @@
       "citationValidity": 1.0,
       "unsupportedAbstention": "6/6",
       "answerableAbstention": "5/24",
-      "p50Ms": 0.422,
-      "p95Ms": 0.771
+      "p50Ms": 0.087,
+      "p95Ms": 0.143
     },
     "hybrid": {
-      "recallAt5": 0.9097,
+      "recallAt5": 0.9444,
       "mrrAt5": 0.9514,
       "citationValidity": 1.0,
       "unsupportedAbstention": "6/6",
-      "answerableAbstention": "4/24",
-      "p50Ms": 0.538,
-      "p95Ms": 1.312
+      "answerableAbstention": "5/24",
+      "p50Ms": 0.125,
+      "p95Ms": 0.196
     }
   },
   "queries": [
@@ -87,7 +87,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.7497
+      "searchMs": 0.2071
     },
     {
       "id": "parcel_service-12",
@@ -108,7 +108,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.5279
+      "searchMs": 0.1409
     },
     {
       "id": "parcel_service-13",
@@ -118,14 +118,15 @@
       ],
       "ranking": [
         "rates.py:estimate_days",
-        "checkout.py:quote_order"
+        "checkout.py:quote_order",
+        "checkout.py:<module>"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": false,
-      "validCitations": 2,
-      "citations": 2,
-      "searchMs": 0.306
+      "validCitations": 3,
+      "citations": 3,
+      "searchMs": 0.081
     },
     {
       "id": "parcel_service-14",
@@ -145,7 +146,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.496
+      "searchMs": 0.1067
     },
     {
       "id": "parcel_service-15",
@@ -165,7 +166,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.5625
+      "searchMs": 0.1089
     },
     {
       "id": "parcel_service-16",
@@ -185,7 +186,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.2998
+      "searchMs": 0.0902
     },
     {
       "id": "parcel_service-17",
@@ -196,15 +197,15 @@
       "ranking": [
         "tracking.py:Depot.record_scan",
         "tracking.py:Parcel.record_scan",
-        "tracking.py:Depot",
-        "tracking.py:Depot.__init__"
+        "tracking.py:Depot.__init__",
+        "tracking.py:Depot"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": false,
       "validCitations": 4,
       "citations": 4,
-      "searchMs": 0.2496
+      "searchMs": 0.0727
     },
     {
       "id": "parcel_service-18",
@@ -217,14 +218,14 @@
         "tracking.py:Depot.record_scan",
         "tracking.py:Parcel.current_location",
         "tracking.py:Parcel",
-        "tracking.py:Parcel.__init__"
+        "tracking.py:Depot.__init__"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.4148
+      "searchMs": 0.0839
     },
     {
       "id": "parcel_service-19",
@@ -238,7 +239,7 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 0.1785
+      "searchMs": 0.0511
     },
     {
       "id": "parcel_service-20",
@@ -250,7 +251,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 0.0369
+      "searchMs": 0.022
     },
     {
       "id": "parcel_service-11",
@@ -268,7 +269,7 @@
       "abstained": false,
       "validCitations": 2,
       "citations": 2,
-      "searchMs": 0.6653
+      "searchMs": 0.1434
     },
     {
       "id": "parcel_service-12",
@@ -286,7 +287,7 @@
       "abstained": false,
       "validCitations": 2,
       "citations": 2,
-      "searchMs": 0.6769
+      "searchMs": 0.0949
     },
     {
       "id": "parcel_service-13",
@@ -302,7 +303,7 @@
       "abstained": false,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 0.5776
+      "searchMs": 0.0842
     },
     {
       "id": "parcel_service-14",
@@ -320,7 +321,7 @@
       "abstained": false,
       "validCitations": 3,
       "citations": 3,
-      "searchMs": 0.7708
+      "searchMs": 0.1031
     },
     {
       "id": "parcel_service-15",
@@ -337,7 +338,7 @@
       "abstained": false,
       "validCitations": 2,
       "citations": 2,
-      "searchMs": 0.7832
+      "searchMs": 0.1081
     },
     {
       "id": "parcel_service-16",
@@ -355,7 +356,7 @@
       "abstained": false,
       "validCitations": 3,
       "citations": 3,
-      "searchMs": 0.3686
+      "searchMs": 0.094
     },
     {
       "id": "parcel_service-17",
@@ -372,7 +373,7 @@
       "abstained": false,
       "validCitations": 2,
       "citations": 2,
-      "searchMs": 0.4216
+      "searchMs": 0.0898
     },
     {
       "id": "parcel_service-18",
@@ -391,7 +392,7 @@
       "abstained": false,
       "validCitations": 4,
       "citations": 4,
-      "searchMs": 0.4647
+      "searchMs": 0.1108
     },
     {
       "id": "parcel_service-19",
@@ -403,7 +404,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 0.2122
+      "searchMs": 0.0483
     },
     {
       "id": "parcel_service-20",
@@ -417,7 +418,7 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 0.4224
+      "searchMs": 0.0618
     },
     {
       "id": "parcel_service-11",
@@ -438,7 +439,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 1.3767
+      "searchMs": 0.1675
     },
     {
       "id": "parcel_service-12",
@@ -459,7 +460,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 1.3116
+      "searchMs": 0.1424
     },
     {
       "id": "parcel_service-13",
@@ -469,14 +470,15 @@
       ],
       "ranking": [
         "rates.py:estimate_days",
-        "checkout.py:quote_order"
+        "checkout.py:quote_order",
+        "checkout.py:<module>"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": false,
-      "validCitations": 2,
-      "citations": 2,
-      "searchMs": 0.5847
+      "validCitations": 3,
+      "citations": 3,
+      "searchMs": 0.117
     },
     {
       "id": "parcel_service-14",
@@ -496,7 +498,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.7389
+      "searchMs": 0.138
     },
     {
       "id": "parcel_service-15",
@@ -516,7 +518,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.8136
+      "searchMs": 0.1511
     },
     {
       "id": "parcel_service-16",
@@ -536,7 +538,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.4943
+      "searchMs": 0.1132
     },
     {
       "id": "parcel_service-17",
@@ -555,7 +557,7 @@
       "abstained": false,
       "validCitations": 4,
       "citations": 4,
-      "searchMs": 0.5941
+      "searchMs": 0.1177
     },
     {
       "id": "parcel_service-18",
@@ -575,7 +577,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.5761
+      "searchMs": 0.1603
     },
     {
       "id": "parcel_service-19",
@@ -589,7 +591,7 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 0.3656
+      "searchMs": 0.0754
     },
     {
       "id": "parcel_service-20",
@@ -603,7 +605,7 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 0.3504
+      "searchMs": 0.0659
     },
     {
       "id": "library-11",
@@ -619,10 +621,10 @@
       ],
       "recall": 0.5,
       "reciprocalRank": 0.5,
-      "abstained": false,
+      "abstained": true,
       "validCitations": 3,
       "citations": 3,
-      "searchMs": 0.5574
+      "searchMs": 0.1187
     },
     {
       "id": "library-12",
@@ -632,17 +634,17 @@
       ],
       "ranking": [
         "loans.py:due_date",
-        "loans.py:renew_loan",
         "catalog.py:ReadingList.add",
-        "catalog.py:find_title",
-        "catalog.py:WaitList.add"
+        "loans.py:renew_loan",
+        "catalog.py:WaitList.add",
+        "catalog.py:find_title"
       ],
       "recall": 1.0,
-      "reciprocalRank": 0.5,
+      "reciprocalRank": 0.3333333333333333,
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.8878
+      "searchMs": 0.1288
     },
     {
       "id": "library-13",
@@ -662,7 +664,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.6849
+      "searchMs": 0.1141
     },
     {
       "id": "library-14",
@@ -676,14 +678,14 @@
         "catalog.py:normalize_isbn",
         "catalog.py:ReadingList.add",
         "catalog.py:ReadingList.__init__",
-        "loans.py:renew_loan"
+        "catalog.py:sorted_shelf"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.9279
+      "searchMs": 0.1071
     },
     {
       "id": "library-15",
@@ -692,14 +694,15 @@
         "catalog.py:sorted_shelf"
       ],
       "ranking": [
-        "catalog.py:sorted_shelf"
+        "catalog.py:sorted_shelf",
+        "catalog.py:normalize_isbn"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
-      "abstained": true,
-      "validCitations": 1,
-      "citations": 1,
-      "searchMs": 0.1874
+      "abstained": false,
+      "validCitations": 2,
+      "citations": 2,
+      "searchMs": 0.0612
     },
     {
       "id": "library-16",
@@ -713,15 +716,15 @@
         "returns.py:settle_return",
         "returns.py:fine_for_days",
         "loans.py:overdue_days",
-        "loans.py:due_date",
-        "returns.py:<module>"
+        "returns.py:<module>",
+        "loans.py:due_date"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.4709
+      "searchMs": 0.1034
     },
     {
       "id": "library-17",
@@ -734,14 +737,14 @@
         "catalog.py:ReadingList.__init__",
         "catalog.py:ReadingList",
         "catalog.py:WaitList.add",
-        "catalog.py:WaitList"
+        "catalog.py:find_title"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.3198
+      "searchMs": 0.098
     },
     {
       "id": "library-18",
@@ -752,28 +755,31 @@
       "ranking": [
         "catalog.py:WaitList.add",
         "catalog.py:ReadingList.add",
-        "loans.py:renew_loan",
-        "catalog.py:ReadingList",
-        "catalog.py:WaitList"
+        "catalog.py:WaitList.__init__",
+        "catalog.py:WaitList",
+        "loans.py:renew_loan"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.4155
+      "searchMs": 0.0961
     },
     {
       "id": "library-19",
       "strategy": "bm25",
       "expected": [],
-      "ranking": [],
+      "ranking": [
+        "loans.py:renew_loan",
+        "loans.py:<module>"
+      ],
       "recall": null,
       "reciprocalRank": null,
       "abstained": true,
-      "validCitations": 0,
-      "citations": 0,
-      "searchMs": 0.045
+      "validCitations": 2,
+      "citations": 2,
+      "searchMs": 0.0604
     },
     {
       "id": "library-20",
@@ -781,14 +787,17 @@
       "expected": [],
       "ranking": [
         "catalog.py:ReadingList.add",
-        "catalog.py:ReadingList.__init__"
+        "catalog.py:find_title",
+        "catalog.py:ReadingList.__init__",
+        "catalog.py:sorted_shelf",
+        "loans.py:due_date"
       ],
       "recall": null,
       "reciprocalRank": null,
       "abstained": true,
-      "validCitations": 2,
-      "citations": 2,
-      "searchMs": 0.1789
+      "validCitations": 5,
+      "citations": 5,
+      "searchMs": 0.0964
     },
     {
       "id": "library-11",
@@ -803,7 +812,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 0.2847
+      "searchMs": 0.0645
     },
     {
       "id": "library-12",
@@ -821,7 +830,7 @@
       "abstained": false,
       "validCitations": 3,
       "citations": 3,
-      "searchMs": 0.5478
+      "searchMs": 0.1186
     },
     {
       "id": "library-13",
@@ -840,7 +849,7 @@
       "abstained": false,
       "validCitations": 4,
       "citations": 4,
-      "searchMs": 0.4877
+      "searchMs": 0.1199
     },
     {
       "id": "library-14",
@@ -859,7 +868,7 @@
       "abstained": false,
       "validCitations": 3,
       "citations": 3,
-      "searchMs": 0.5311
+      "searchMs": 0.1264
     },
     {
       "id": "library-15",
@@ -873,7 +882,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 0.2404
+      "searchMs": 0.0509
     },
     {
       "id": "library-16",
@@ -894,7 +903,7 @@
       "abstained": false,
       "validCitations": 4,
       "citations": 4,
-      "searchMs": 0.5241
+      "searchMs": 0.1172
     },
     {
       "id": "library-17",
@@ -914,7 +923,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.513
+      "searchMs": 0.1252
     },
     {
       "id": "library-18",
@@ -934,7 +943,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.4946
+      "searchMs": 0.1085
     },
     {
       "id": "library-19",
@@ -946,7 +955,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 0.2222
+      "searchMs": 0.0465
     },
     {
       "id": "library-20",
@@ -960,7 +969,7 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 0.3065
+      "searchMs": 0.0612
     },
     {
       "id": "library-11",
@@ -976,10 +985,10 @@
       ],
       "recall": 0.5,
       "reciprocalRank": 0.5,
-      "abstained": false,
+      "abstained": true,
       "validCitations": 3,
       "citations": 3,
-      "searchMs": 0.4824
+      "searchMs": 0.0988
     },
     {
       "id": "library-12",
@@ -999,7 +1008,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.7171
+      "searchMs": 0.2519
     },
     {
       "id": "library-13",
@@ -1019,7 +1028,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.7377
+      "searchMs": 0.1958
     },
     {
       "id": "library-14",
@@ -1033,14 +1042,14 @@
         "catalog.py:normalize_isbn",
         "catalog.py:ReadingList.add",
         "catalog.py:ReadingList.__init__",
-        "loans.py:renew_loan"
+        "catalog.py:sorted_shelf"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.7275
+      "searchMs": 0.1743
     },
     {
       "id": "library-15",
@@ -1049,14 +1058,15 @@
         "catalog.py:sorted_shelf"
       ],
       "ranking": [
-        "catalog.py:sorted_shelf"
+        "catalog.py:sorted_shelf",
+        "catalog.py:normalize_isbn"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": true,
-      "validCitations": 1,
-      "citations": 1,
-      "searchMs": 0.3436
+      "validCitations": 2,
+      "citations": 2,
+      "searchMs": 0.0895
     },
     {
       "id": "library-16",
@@ -1078,7 +1088,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.6163
+      "searchMs": 0.1511
     },
     {
       "id": "library-17",
@@ -1090,15 +1100,15 @@
         "catalog.py:ReadingList.add",
         "catalog.py:ReadingList",
         "catalog.py:ReadingList.__init__",
-        "catalog.py:WaitList",
-        "catalog.py:WaitList.add"
+        "catalog.py:WaitList.add",
+        "catalog.py:WaitList"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.5311
+      "searchMs": 0.146
     },
     {
       "id": "library-18",
@@ -1110,27 +1120,30 @@
         "catalog.py:WaitList.add",
         "catalog.py:ReadingList.add",
         "catalog.py:WaitList",
-        "catalog.py:ReadingList",
-        "loans.py:renew_loan"
+        "catalog.py:WaitList.__init__",
+        "catalog.py:ReadingList"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.5843
+      "searchMs": 0.1297
     },
     {
       "id": "library-19",
       "strategy": "hybrid",
       "expected": [],
-      "ranking": [],
+      "ranking": [
+        "loans.py:renew_loan",
+        "loans.py:<module>"
+      ],
       "recall": null,
       "reciprocalRank": null,
       "abstained": true,
-      "validCitations": 0,
-      "citations": 0,
-      "searchMs": 0.2236
+      "validCitations": 2,
+      "citations": 2,
+      "searchMs": 0.0881
     },
     {
       "id": "library-20",
@@ -1138,14 +1151,17 @@
       "expected": [],
       "ranking": [
         "catalog.py:ReadingList.add",
-        "catalog.py:ReadingList.__init__"
+        "catalog.py:ReadingList.__init__",
+        "catalog.py:find_title",
+        "catalog.py:sorted_shelf",
+        "loans.py:due_date"
       ],
       "recall": null,
       "reciprocalRank": null,
       "abstained": true,
-      "validCitations": 2,
-      "citations": 2,
-      "searchMs": 0.4268
+      "validCitations": 5,
+      "citations": 5,
+      "searchMs": 0.1371
     },
     {
       "id": "studio-11",
@@ -1156,17 +1172,17 @@
       ],
       "ranking": [
         "sessions.py:session_end",
-        "invoices.py:refund_amount",
         "sessions.py:overlaps",
         "rooms.py:select_room",
-        "rooms.py:RehearsalRoom"
+        "rooms.py:RehearsalRoom",
+        "rooms.py:PodcastRoom"
       ],
       "recall": 0.5,
       "reciprocalRank": 1.0,
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.6011
+      "searchMs": 0.1662
     },
     {
       "id": "studio-12",
@@ -1175,14 +1191,15 @@
         "sessions.py:overlaps"
       ],
       "ranking": [
-        "sessions.py:overlaps"
+        "sessions.py:overlaps",
+        "sessions.py:session_end"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": true,
-      "validCitations": 1,
-      "citations": 1,
-      "searchMs": 0.1758
+      "validCitations": 2,
+      "citations": 2,
+      "searchMs": 0.0877
     },
     {
       "id": "studio-13",
@@ -1193,14 +1210,15 @@
         "sessions.py:overlaps"
       ],
       "ranking": [
-        "sessions.py:available"
+        "sessions.py:available",
+        "sessions.py:overlaps"
       ],
-      "recall": 0.3333333333333333,
+      "recall": 0.6666666666666666,
       "reciprocalRank": 1.0,
-      "abstained": true,
-      "validCitations": 1,
-      "citations": 1,
-      "searchMs": 0.1541
+      "abstained": false,
+      "validCitations": 2,
+      "citations": 2,
+      "searchMs": 0.0556
     },
     {
       "id": "studio-14",
@@ -1211,14 +1229,16 @@
       "ranking": [
         "invoices.py:hourly_charge",
         "rooms.py:RehearsalRoom.capacity",
-        "invoices.py:<module>"
+        "invoices.py:<module>",
+        "sessions.py:session_end",
+        "sessions.py:available"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": false,
-      "validCitations": 3,
-      "citations": 3,
-      "searchMs": 0.28
+      "validCitations": 5,
+      "citations": 5,
+      "searchMs": 0.1287
     },
     {
       "id": "studio-15",
@@ -1235,7 +1255,7 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 0.1373
+      "searchMs": 0.0456
     },
     {
       "id": "studio-16",
@@ -1244,14 +1264,17 @@
         "invoices.py:invoice_total"
       ],
       "ranking": [
-        "invoices.py:invoice_total"
+        "invoices.py:invoice_total",
+        "invoices.py:<module>",
+        "invoices.py:refund_amount",
+        "invoices.py:hourly_charge"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": false,
-      "validCitations": 1,
-      "citations": 1,
-      "searchMs": 0.1047
+      "validCitations": 4,
+      "citations": 4,
+      "searchMs": 0.0803
     },
     {
       "id": "studio-17",
@@ -1271,7 +1294,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.3336
+      "searchMs": 0.1036
     },
     {
       "id": "studio-18",
@@ -1291,7 +1314,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.2962
+      "searchMs": 0.0815
     },
     {
       "id": "studio-19",
@@ -1303,21 +1326,22 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 0.043
+      "searchMs": 0.0219
     },
     {
       "id": "studio-20",
       "strategy": "bm25",
       "expected": [],
       "ranking": [
+        "sessions.py:overlaps",
         "sessions.py:session_end"
       ],
       "recall": null,
       "reciprocalRank": null,
       "abstained": true,
-      "validCitations": 1,
-      "citations": 1,
-      "searchMs": 0.1831
+      "validCitations": 2,
+      "citations": 2,
+      "searchMs": 0.0663
     },
     {
       "id": "studio-11",
@@ -1334,7 +1358,7 @@
       "abstained": false,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 0.5054
+      "searchMs": 0.1102
     },
     {
       "id": "studio-12",
@@ -1348,7 +1372,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 0.2801
+      "searchMs": 0.057
     },
     {
       "id": "studio-13",
@@ -1364,7 +1388,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 0.2089
+      "searchMs": 0.0438
     },
     {
       "id": "studio-14",
@@ -1380,7 +1404,7 @@
       "abstained": false,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 0.3663
+      "searchMs": 0.0783
     },
     {
       "id": "studio-15",
@@ -1395,7 +1419,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 0.1948
+      "searchMs": 0.0411
     },
     {
       "id": "studio-16",
@@ -1411,7 +1435,7 @@
       "abstained": false,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 0.4103
+      "searchMs": 0.0664
     },
     {
       "id": "studio-17",
@@ -1431,7 +1455,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.646
+      "searchMs": 0.151
     },
     {
       "id": "studio-18",
@@ -1448,7 +1472,7 @@
       "abstained": false,
       "validCitations": 2,
       "citations": 2,
-      "searchMs": 0.3447
+      "searchMs": 0.0765
     },
     {
       "id": "studio-19",
@@ -1460,7 +1484,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 0.2085
+      "searchMs": 0.0405
     },
     {
       "id": "studio-20",
@@ -1472,7 +1496,7 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 0.2828
+      "searchMs": 0.0572
     },
     {
       "id": "studio-11",
@@ -1483,17 +1507,17 @@
       ],
       "ranking": [
         "sessions.py:session_end",
-        "invoices.py:refund_amount",
         "rooms.py:RehearsalRoom",
         "rooms.py:select_room",
+        "sessions.py:<module>",
         "sessions.py:overlaps"
       ],
-      "recall": 0.5,
+      "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.7331
+      "searchMs": 0.1679
     },
     {
       "id": "studio-12",
@@ -1502,14 +1526,15 @@
         "sessions.py:overlaps"
       ],
       "ranking": [
-        "sessions.py:overlaps"
+        "sessions.py:overlaps",
+        "sessions.py:session_end"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": true,
-      "validCitations": 1,
-      "citations": 1,
-      "searchMs": 0.5113
+      "validCitations": 2,
+      "citations": 2,
+      "searchMs": 0.1056
     },
     {
       "id": "studio-13",
@@ -1520,14 +1545,15 @@
         "sessions.py:overlaps"
       ],
       "ranking": [
-        "sessions.py:available"
+        "sessions.py:available",
+        "sessions.py:overlaps"
       ],
-      "recall": 0.3333333333333333,
+      "recall": 0.6666666666666666,
       "reciprocalRank": 1.0,
       "abstained": true,
-      "validCitations": 1,
-      "citations": 1,
-      "searchMs": 0.311
+      "validCitations": 2,
+      "citations": 2,
+      "searchMs": 0.0848
     },
     {
       "id": "studio-14",
@@ -1538,14 +1564,16 @@
       "ranking": [
         "invoices.py:hourly_charge",
         "invoices.py:<module>",
-        "rooms.py:RehearsalRoom.capacity"
+        "sessions.py:session_end",
+        "rooms.py:RehearsalRoom.capacity",
+        "sessions.py:<module>"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": false,
-      "validCitations": 3,
-      "citations": 3,
-      "searchMs": 0.5447
+      "validCitations": 5,
+      "citations": 5,
+      "searchMs": 0.1489
     },
     {
       "id": "studio-15",
@@ -1562,7 +1590,7 @@
       "abstained": true,
       "validCitations": 1,
       "citations": 1,
-      "searchMs": 0.3335
+      "searchMs": 0.0652
     },
     {
       "id": "studio-16",
@@ -1571,14 +1599,17 @@
         "invoices.py:invoice_total"
       ],
       "ranking": [
-        "invoices.py:invoice_total"
+        "invoices.py:invoice_total",
+        "invoices.py:refund_amount",
+        "invoices.py:<module>",
+        "invoices.py:hourly_charge"
       ],
       "recall": 1.0,
       "reciprocalRank": 1.0,
       "abstained": false,
-      "validCitations": 1,
-      "citations": 1,
-      "searchMs": 0.301
+      "validCitations": 4,
+      "citations": 4,
+      "searchMs": 0.1194
     },
     {
       "id": "studio-17",
@@ -1598,7 +1629,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.6452
+      "searchMs": 0.1625
     },
     {
       "id": "studio-18",
@@ -1618,7 +1649,7 @@
       "abstained": false,
       "validCitations": 5,
       "citations": 5,
-      "searchMs": 0.4579
+      "searchMs": 0.1152
     },
     {
       "id": "studio-19",
@@ -1630,27 +1661,28 @@
       "abstained": true,
       "validCitations": 0,
       "citations": 0,
-      "searchMs": 0.2074
+      "searchMs": 0.041
     },
     {
       "id": "studio-20",
       "strategy": "hybrid",
       "expected": [],
       "ranking": [
+        "sessions.py:overlaps",
         "sessions.py:session_end"
       ],
       "recall": null,
       "reciprocalRank": null,
       "abstained": true,
-      "validCitations": 1,
-      "citations": 1,
-      "searchMs": 0.4582
+      "validCitations": 2,
+      "citations": 2,
+      "searchMs": 0.1049
     }
   ],
   "sameSizeEdit": {
     "before": "3eab250b032f",
     "after": "2a517066f66d",
-    "indexMs": 178.62,
+    "indexMs": 38.0,
     "reused": 14,
     "embedded": 1,
     "changed": 1,

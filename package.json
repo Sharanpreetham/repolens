@@ -3,7 +3,24 @@
   "displayName": "RepoLens",
   "publisher": "sharan",
   "description": "Inspect Python repository answers, source citations, and retrieval in VS Code.",
-  "version": "0.1.1",
+  "version": "0.2.0",
+  "license": "MIT",
+  "icon": "docs/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sharanpreetham/repolens.git"
+  },
+  "homepage": "https://sharanpreetham.github.io/repolens/",
+  "bugs": {
+    "url": "https://github.com/Sharanpreetham/repolens/issues"
+  },
+  "keywords": [
+    "python",
+    "code search",
+    "semantic search",
+    "mcp",
+    "citations"
+  ],
   "engines": {
     "vscode": "^1.125.0"
   },

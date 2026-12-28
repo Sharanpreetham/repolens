@@ -61,6 +61,7 @@ function renderSources(matches, retrievalMs) {
       match.lexicalRank ? "BM25 rank " + match.lexicalRank : "No lexical rank",
       match.vectorRank ? "Vector rank " + match.vectorRank : "No vector rank",
       match.similarity === null ? null : "Cosine similarity " + match.similarity,
+      "Covers " + Math.round(match.coverage * 100) + "% of the question's words, weighted by rarity",
       "Fusion score " + match.rankScore,
       match.inContext ? "Fits in answer context" : "Outside the context budget",
     ].filter(Boolean);

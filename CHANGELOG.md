@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0
+
+- Index class attributes defined after a method. They were previously unsearchable.
+- Cover every folder when a repository exceeds the index limit, and double the limit to 12,000 chunks.
+- Refuse questions the source does not support far more often: 72.3% of questions from other packages, up from 20.3%.
+- Match word endings, and list each long function once.
+- Stop hiding good MiniLM results behind a similarity cutoff. BM25 + MiniLM now reaches 77.0% Recall@5 on 600 questions.
+- Add a read-only MCP server for coding agents.
+- Release under the MIT license.
+
 ## 0.1.1
 
 - Flag displayed results from an earlier index snapshot after a saved edit.

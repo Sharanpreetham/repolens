@@ -23,23 +23,33 @@ def package_manifest(manifest):
     ET.SubElement(meta, "DisplayName").text = manifest["displayName"]
     ET.SubElement(meta, "Description").text = manifest["description"]
     ET.SubElement(meta, "Categories").text = ", ".join(manifest["categories"])
+    ET.SubElement(meta, "Tags").text = ",".join(manifest["keywords"])
+    ET.SubElement(meta, "License").text = "extension/LICENSE"
+    ET.SubElement(meta, "Icon").text = f"extension/{manifest['icon']}"
     props = ET.SubElement(meta, "Properties")
     ET.SubElement(props, "Property", Id="Microsoft.VisualStudio.Code.Engine", Value=manifest["engines"]["vscode"])
+    source = manifest["repository"]["url"]
+    for link, url in [("Source", source), ("GitHub", source), ("Support", manifest["bugs"]["url"]),
+                      ("Learn", manifest["homepage"])]:
+        ET.SubElement(props, "Property", Id=f"Microsoft.VisualStudio.Services.Links.{link}", Value=url)
     targets = ET.SubElement(package, "Installation")
     ET.SubElement(targets, "InstallationTarget", Id="Microsoft.VisualStudio.Code")
     ET.SubElement(package, "Dependencies")
     assets = ET.SubElement(package, "Assets")
     for name, path in [
         ("Manifest", "package.json"), ("Content.Details", "README.md"), ("Content.Changelog", "CHANGELOG.md"),
+        ("Content.License", "LICENSE"), ("Icons.Default", manifest["icon"]),
     ]:
-        ET.SubElement(assets, "Asset", Type=f"Microsoft.VisualStudio.Code.{name}",
+        family = "Code" if name == "Manifest" else "Services"
+        ET.SubElement(assets, "Asset", Type=f"Microsoft.VisualStudio.{family}.{name}",
                       Path=f"extension/{path}", Addressable="true")
     return xml(package)
 
 
 def main():
     manifest = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
-    files = [ROOT / name for name in ("README.md", "CHANGELOG.md", "package.json", "backend/run.py",
+    files = [ROOT / name for name in ("README.md", "CHANGELOG.md", "LICENSE", "package.json", "backend/run.py",
+                                     "backend/mcp_server.py", manifest["icon"],
                                      "backend/requirements-minilm.txt")]
     for folder, pattern in [("out", "*.js"), ("backend/repolens_core", "*.py"), ("media", "*"),
                             ("demo/parcel_service", "*.py"), ("demo/parcel_service", "README.md"),

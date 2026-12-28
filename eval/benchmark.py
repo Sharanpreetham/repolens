@@ -53,8 +53,7 @@ def evaluate(root, cases, cache, embedder):
             start = perf_counter()
             matches = state.search(case["query"], 5, strategy)
             search_ms = (perf_counter() - start) * 1000
-            threshold = embedder.threshold if strategy != "bm25" and isinstance(embedder, MiniLM) else None
-            answer = evidence(case["query"], matches, threshold)
+            answer = evidence(case["query"], matches, None if strategy == "bm25" else embedder.evidence_floor)
             wanted = set(case["expected"])
             ranking = [get_labels(match) for match in matches]
             hit = next((i for i, label in enumerate(ranking, 1) if label in wanted), None)

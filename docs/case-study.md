@@ -13,7 +13,7 @@ A developer opening an unfamiliar repository can find a symbol with text search.
 | Lexical and vector baselines | The benchmark can expose when the vector signal adds no measurable value. The default character encoder keeps the demo self-contained and works on spelling variation. MiniLM is the semantic option. |
 | Evidence first | Search results appear while a local model generates. Verified citation IDs are displayed with completed claims; generated tokens stay buffered. Source evidence remains available without inference. |
 
-The current engine scans local Python source and supports up to 2,000 candidate files, 20 MB of content, 200 KB per file, and 6,000 chunks per workspace. It reports when a cap is reached. The scanner uses Python AST ranges with a line fallback for syntax errors. It has no cross-file symbol resolver. Unsaved edits must be saved before indexing. The evidence gate is heuristic and may abstain on answerable questions or surface weak matches. The extension supports desktop VS Code and workspace trust.
+The current engine scans local Python source and supports up to 5,000 candidate files, 50 MB of content, 200 KB per file, and 12,000 chunks per workspace. It reports when a cap is reached, and thins every folder evenly instead of dropping the end of the alphabet. The scanner uses Python AST ranges with a line fallback for syntax errors. It has no cross-file symbol resolver. Unsaved edits must be saved before indexing. The evidence gate is heuristic and may abstain on answerable questions or surface weak matches. The extension supports desktop VS Code and workspace trust.
 
 ## Three-minute interview walkthrough
 
@@ -23,6 +23,6 @@ The current engine scans local Python source and supports up to 2,000 candidate 
 | 0:25–1:25 | Ask how checkout calculates shipping, open the cited range, and show why the ranker retrieved it. |
 | 1:25–2:10 | Change the free delivery threshold from 50 to 60, save, and verify that the previous results are flagged. Ask what subtotal qualifies and open the updated citation. |
 | 2:10–2:35 | Ask about warehouse refrigeration. Show the insufficient evidence state. |
-| 2:35–3:00 | Show the held-out benchmark. Explain why character hybrid retrieval tied BM25 on recall and why you would keep BM25 as a baseline. |
+| 2:35–3:00 | Show the package benchmark. Explain how a similarity cutoff made MiniLM look useless, how a separate tuning set exposed it, and which ideas were rejected. |
 
 Use an independent evaluation corpus as the next quality check. Expand the labeled questions across larger repositories and record generated claim support separately from source integrity. Ask three developers to try the bundled example without coaching and record where setup or navigation slows them down.
