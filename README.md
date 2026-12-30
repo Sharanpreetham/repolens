@@ -1,5 +1,7 @@
 # RepoLens
 
+[![Build and evaluate](https://github.com/Sharanpreetham/repolens/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Sharanpreetham/repolens/actions/workflows/checks.yml)
+
 ![RepoLens replay diagram showing a saved threshold change from 50.00 to 60.00](docs/cover.png)
 
 **Find the source behind an answer.** RepoLens helps developers understand unfamiliar Python repositories from the VS Code sidebar. Ask a question, inspect why each source matched, and open the exact lines in the editor. Save a change and the next query checks the updated code.
@@ -48,6 +50,7 @@ flowchart LR
 
 | Strategy | Recall@5 | Recall@5, no shared words | MRR@10 |
 | --- | ---: | ---: | ---: |
+| Random order (expected) | 0.9% | 1.0% | not computed |
 | Hybrid in v0.1.1 | 71.0% | 39.7% | 0.518 |
 | BM25 | 72.5% | 47.3% | 0.529 |
 | BM25 + character trigrams (default) | 72.8% | 42.0% | 0.537 |
@@ -57,7 +60,7 @@ flowchart LR
 
 **Knowing when to refuse.** Asked questions that belong to a different package, the default engine now refuses 72.3%, up from 20.3% in v0.1.1. It wrongly refuses 0.5% of the questions whose answer it found.
 
-**On three small fixtures written alongside the system**, 24 answerable questions: 94.4% Recall@5. These are easier than real code, so treat the table above as the better estimate.
+**On three small fixtures written alongside the system**, 24 answerable questions: 94.4% Recall@5. Each fixture has only 15 or 16 functions and classes, so picking five at random already scores 32.6%. These are easier than real code, so treat the table above as the better estimate.
 
 See the [evaluation notes](docs/evaluation.md) for method, timing, failure cases and reproduction commands. Citation integrity measures source location accuracy. It does not measure whether a generated claim follows from the source.
 
@@ -91,7 +94,7 @@ npm run package
 
 The VSIX and SHA-256 checksum appear in `dist/`. For a development run, open this directory in desktop VS Code, build the extension with `npm run compile`, and use the **Run Extension** launch configuration. The editor watches Python files and Git ignore files for changes. Every query checks saved files again for correctness.
 
-Python is the release language. The worker uses bounded scans and linear vector search, up to 12,000 chunks per workspace. Past that limit every folder is thinned evenly and tests are dropped first. [Engineering decisions, limits, and interview walkthrough](docs/case-study.md).
+Python is the release language. The worker uses bounded scans and linear vector search, up to 12,000 chunks per workspace. Past that limit every folder is thinned evenly and tests are dropped first. [Engineering decisions and limits](docs/case-study.md).
 
 ## License
 

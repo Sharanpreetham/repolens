@@ -10,12 +10,14 @@
 
 | Questions | Strategy | Recall@1 | Recall@5 | MRR@10 |
 | --- | --- | ---: | ---: | ---: |
-| All 600 | BM25 | 39.3% | 72.5% | 0.529 |
+| All 600 | Random order (expected) | not computed | 0.9% | not computed |
+|  | BM25 | 39.3% | 72.5% | 0.529 |
 |  | Character trigrams | 37.8% | 65.5% | 0.497 |
 |  | BM25 + character trigrams | 39.7% | 72.8% | 0.537 |
 |  | MiniLM | 44.8% | 74.3% | 0.573 |
 |  | BM25 + MiniLM | 48.7% | 77.0% | 0.607 |
-| 131 sharing no word with the function name | BM25 | 22.9% | 47.3% | 0.337 |
+| 131 sharing no word with the function name | Random order (expected) | not computed | 1.0% | not computed |
+|  | BM25 | 22.9% | 47.3% | 0.337 |
 |  | Character trigrams | 16.8% | 39.7% | 0.261 |
 |  | BM25 + character trigrams | 16.0% | 42.0% | 0.284 |
 |  | MiniLM | 22.1% | 55.7% | 0.356 |
@@ -64,11 +66,14 @@ The fixtures are the bundled Parcel Service workspace and two authored projects,
 
 | Strategy | Recall@5 | MRR@5 | Valid source ranges | Unsupported abstentions | Answerable abstentions |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| Random order (expected) | 32.6% | 0.199 | n/a | n/a | n/a |
 | BM25 | 92.4% | 0.951 | 100% | 6/6 | 3/24 |
 | Character trigrams | 77.1% | 0.701 | 100% | 6/6 | 5/24 |
 | BM25 + character trigrams | 94.4% | 0.951 | 100% | 6/6 | 5/24 |
 | MiniLM | 96.5% | 0.969 | 100% | 6/6 | 3/24 |
 | BM25 + MiniLM | 96.5% | 0.948 | 100% | 6/6 | 3/24 |
+
+The random row is the exact expected score of ranking symbols at random, calculated from the size of each index. Fixture indexes hold 15 or 16 symbols, so five random picks find about a third of the answers. The package indexes are far larger, which is why chance is under 1% there.
 
 **Recall@5** is the mean fraction of each question's required sources retrieved. **MRR@5** measures how early the first labeled source appears. The citation check compares the excerpt to its saved line range and verifies the file hash. Abstention results describe the evidence heuristic. They do not measure the correctness or support of generated explanations.
 
@@ -76,7 +81,7 @@ In Parcel Service, changing 50.00 to 60.00 preserved the file size, changed the 
 
 Questions requiring several sources can receive some relevant evidence without every expected source appearing.
 
-The report includes p50 and p95 retrieval latency, cold and warm index times, Python heap allocations, and a same-size edit measurement on the same Windows machine. Heap allocations exclude native model memory. Warm startup still checks and parses sources. SQLite reuses the vectors. The p95 values come from 30 queries per strategy and exclude file scanning, model generation, and UI overhead.
+The report includes p50 and p95 retrieval latency, cold and warm index times, Python heap allocations, and a same-size edit measurement on the same Windows machine. The saved index times are single runs of indexes that build in under 100 ms, so differences of a few milliseconds are noise. In Studio Bookings the warm run was slower than the cold one (46.8 ms against 46.0 ms). `eval/benchmark.py` now reports the median of five runs of each. Heap allocations exclude native model memory. Warm startup still checks and parses sources. SQLite reuses the vectors. The p95 values come from 30 queries per strategy and exclude file scanning, model generation, and UI overhead.
 
 ```shell
 python -B eval/benchmark.py --split dev

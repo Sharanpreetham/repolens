@@ -25,6 +25,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 from repolens_core.answers import evidence
+from benchmark import random_ranking
 from repolens_core.index import WorkspaceIndex
 from repolens_core.retrieval import CharacterVectors, MiniLM, words
 
@@ -114,6 +115,7 @@ def evaluate(job) -> dict:
         try:
             stats = index.refresh()
             indexed = {f"{chunk.path}:{chunk.symbol}" for chunk in index.index.chunks}
+            chance = dict(zip(("recallAt5", "mrrAt5"), random_ranking(1, len(indexed))))
             rows = []
 
             def refuses(query, strategy, matches):
@@ -129,7 +131,8 @@ def evaluate(job) -> dict:
                     labels = [f"{match['path']}:{match['symbol']}" for match in matches]
                     refused[strategy] = refuses(question["query"], strategy, matches)
                     ranks[strategy] = labels.index(question["label"]) + 1 if question["label"] in labels else None
-                rows.append({**question, "package": wheel.name.split("-")[0], "ranks": ranks, "refused": refused})
+                rows.append({**question, "package": wheel.name.split("-")[0], "ranks": ranks, "refused": refused,
+                             "random": chance})
             foreign_refused = {strategy: sum(refuses(query, strategy, index.index.search(query, 5, strategy))
                                              for query in foreign) for strategy in STRATEGIES}
         finally:
@@ -147,7 +150,8 @@ def summarize(rows: list[dict]) -> dict:
             "recallAt5": round(sum(rank is not None and rank <= 5 for rank in ranks) / len(rows), 3),
             "mrrAt10": round(sum(1 / rank for rank in ranks if rank) / len(rows), 3),
         }
-    return {"questions": len(rows), **{strategy: metrics(strategy) for strategy in STRATEGIES}}
+    chance = {key: round(sum(row["random"][key] for row in rows) / len(rows), 4) for key in rows[0]["random"]}
+    return {"questions": len(rows), "random": chance, **{strategy: metrics(strategy) for strategy in STRATEGIES}}
 
 
 def refusal(rows: list[dict], packages: list[dict]) -> dict:

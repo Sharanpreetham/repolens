@@ -25,10 +25,23 @@ FIXTURES = {
     "library": ROOT / "eval" / "fixtures" / "library",
     "studio": ROOT / "eval" / "fixtures" / "studio",
 }
+TIMING_RUNS = 5
 
 
 def p95(values):
     return sorted(values)[math.ceil(.95 * len(values)) - 1]
+
+
+def random_ranking(relevant, total, k=5):
+    """Expected recall@k and reciprocal rank@k when the results are drawn at random, computed exactly."""
+    recall = min(k, total) / total
+    reciprocal, all_missed = 0.0, 1.0
+    for rank in range(1, min(k, total) + 1):
+        remaining = total - rank + 1
+        hit = min(relevant / remaining, 1)
+        reciprocal += all_missed * hit / rank
+        all_missed *= 1 - hit
+    return recall, reciprocal
 
 
 def get_labels(match):
@@ -36,18 +49,29 @@ def get_labels(match):
 
 
 def evaluate(root, cases, cache, embedder):
-    index = WorkspaceIndex(root, cache, embedder)
-    cold = index.refresh()
-    state = index.index
-    index.close()
-    warm_index = WorkspaceIndex(root, cache, embedder)
-    warm = warm_index.refresh()
-    warm_index.close()
+    # Each of these indexes builds in milliseconds, so a single run is mostly noise.
+    cold_ms, warm_ms = [], []
+    for run in range(TIMING_RUNS):
+        for timings in (cold_ms, warm_ms):
+            index = WorkspaceIndex(root, cache / f"timing-{run}", embedder)
+            stats = index.refresh()
+            state = index.index
+            index.close()
+            timings.append(stats["indexMs"])
+            if timings is cold_ms:
+                cold = stats
+    warm = stats
+    symbols = len({f"{chunk.path}:{chunk.symbol}" for chunk in state.chunks})
     source_files = {file.relative_to(root).as_posix(): file.read_bytes() for file in root.rglob("*.py")}
     content_id = hashlib.sha256(b"".join(
         path.encode() + b"\0" + data + b"\0" for path, data in sorted(source_files.items())
     )).hexdigest()
     results = []
+    for case in cases:
+        if case["expected"]:
+            recall, reciprocal = random_ranking(len(set(case["expected"])), symbols)
+            results.append({"id": case["id"], "strategy": "random", "expected": case["expected"],
+                            "recall": recall, "reciprocalRank": reciprocal})
     for strategy in ["bm25", "vector", "hybrid"]:
         for case in cases:
             start = perf_counter()
@@ -82,7 +106,7 @@ def evaluate(root, cases, cache, embedder):
         tracemalloc.stop()
     return {
         "pythonHeapPeakBytes": heap_peak, "revision": content_id, "files": cold["files"], "chunks": cold["chunks"],
-        "coldMs": cold["indexMs"], "warmMs": warm["indexMs"],
+        "coldMs": median(cold_ms), "warmMs": median(warm_ms), "timingRuns": TIMING_RUNS, "symbols": symbols,
         "warmReused": warm["reused"],
     }, results
 
@@ -146,6 +170,11 @@ def main():
             report["fixtures"][repo] = metadata
             report["queries"].extend(rows)
         report["sameSizeEdit"] = incremental_probe(Path(directory), embedder)
+    chance = [row for row in report["queries"] if row["strategy"] == "random"]
+    report["metrics"]["random"] = {
+        "recallAt5": round(sum(row["recall"] for row in chance) / len(chance), 4),
+        "mrrAt5": round(sum(row["reciprocalRank"] for row in chance) / len(chance), 4),
+    }
     for strategy in ("bm25", "vector", "hybrid"):
         report["metrics"][strategy] = aggregate([row for row in report["queries"] if row["strategy"] == strategy])
     result = json.dumps(report, indent=2) + "\n"
